@@ -1,0 +1,57 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+
+# Windows executable and build files
+build/
+dist/
+*.spec
+*.exe
+*.msi
+
+# Backups and archives
+backups/
+*.zip
+*.bak
+*_backup.*
+
+# Local databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Private reports and logs
+reports/
+*.log
+data/material_upgrade_coverage_*.txt
+
+# Local development installers
+/install_*.py
+/upgrade_*.py
+
+# Operating system files
+Thumbs.db
+.DS_Store
+# Internal development files
+data/material_upgrade_*.txt
+src/ui/*_before_*.py
+
+# Excluded screenshots
+assets/screenshots/report-generator.png
+# Include official material database
+!data/materials.db
