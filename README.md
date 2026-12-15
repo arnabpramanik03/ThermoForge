@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="assets/logo.png" alt="ThermoForge Logo" width="140">
 </p>
@@ -11,22 +10,16 @@
   <i>Integrating Engineering, Computation, and Innovation.</i>
 </p>
 
-![Version](https://img.shields.io/badge/Version-1.0.0--RC2-blue)
-![Python](https://img.shields.io/badge/Python-3.x-3776AB)
-![GUI](https://img.shields.io/badge/GUI-PySide6-41CD52)
-![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)
-![Status](https://img.shields.io/badge/Status-Release%20Candidate-orange)
-![Mode](https://img.shields.io/badge/Mode-Offline-success)
-
 <p align="center">
-  <img src="assets/screenshots/dashboard.png"
-       alt="ThermoForge Engineering Analysis Studio"
-       width="100%">
+  <img src="https://img.shields.io/badge/Version-1.0.0--RC2-blue" alt="Version">
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB" alt="Python">
+  <img src="https://img.shields.io/badge/GUI-PySide6-41CD52" alt="GUI">
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D6" alt="Platform">
+  <img src="https://img.shields.io/badge/Status-Release%20Candidate-orange" alt="Status">
+  <img src="https://img.shields.io/badge/Mode-Offline-success" alt="Mode">
 </p>
 
-<p align="center">
-  <b>ThermoForge — Integrated Engineering Analysis Workspace</b>
-</p>
+---
 
 ## Overview
 
@@ -252,8 +245,6 @@ Interests: Thermal Engineering, CFD, Numerical Simulation, Scientific Computing,
 ![About ThermoForge](assets/screenshots/about.png)
 
 ---
-
-## License
 
 ## License
 
