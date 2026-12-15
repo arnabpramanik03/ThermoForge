@@ -1,6 +1,15 @@
 
-# ThermoForge
-### Engineering Analysis Studio
+<p align="center">
+  <img src="assets/logo.png" alt="ThermoForge Logo" width="140">
+</p>
+
+<h1 align="center">ThermoForge</h1>
+
+<h3 align="center">Engineering Analysis Studio</h3>
+
+<p align="center">
+  <i>Integrating Engineering, Computation, and Innovation.</i>
+</p>
 
 ![Version](https://img.shields.io/badge/Version-1.0.0--RC2-blue)
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB)
@@ -8,6 +17,16 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)
 ![Status](https://img.shields.io/badge/Status-Release%20Candidate-orange)
 ![Mode](https://img.shields.io/badge/Mode-Offline-success)
+
+<p align="center">
+  <img src="assets/screenshots/dashboard.png"
+       alt="ThermoForge Engineering Analysis Studio"
+       width="100%">
+</p>
+
+<p align="center">
+  <b>ThermoForge — Integrated Engineering Analysis Workspace</b>
+</p>
 
 ## Overview
 
@@ -228,17 +247,28 @@ Interests: Thermal Engineering, CFD, Numerical Simulation, Scientific Computing,
 
 > CFD screenshots demonstrate application functionality using synthetic demonstration datasets.
 
-### 7. Engineering Report Generator
-![Report Generator](assets/screenshots/report-generator.png)
 
-### 8. About ThermoForge
+### 7. About ThermoForge
 ![About ThermoForge](assets/screenshots/about.png)
 
 ---
 
 ## License
 
-Refer to the LICENSE file for applicable licensing terms.
+## License
+
+**Copyright © 2026 Arnab Pramanik. All Rights Reserved.**
+
+ThermoForge Engineering Analysis Studio is proprietary software.
+
+Unauthorized reproduction, modification, redistribution,
+or commercial use is prohibited except as permitted by
+the applicable license or with prior written permission
+from the copyright holder.
+
+For complete licensing terms, refer to the [LICENSE](LICENSE) file.
+
+Third-party libraries remain subject to their respective licenses.
 
 ---
 
