@@ -55,3 +55,9 @@ src/ui/*_before_*.py
 assets/screenshots/report-generator.png
 # Include official material database
 !data/materials.db
+# Refined Windows build artifacts
+/build_refined/
+/dist_refined/
+
+# Local build configuration backups
+*.spec.bak
