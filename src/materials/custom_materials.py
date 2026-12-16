@@ -6,11 +6,7 @@ from pathlib import Path
 from contextlib import closing
 
 
-DB_PATH = (
-    Path(__file__).resolve().parents[2]
-    / "data"
-    / "materials.db"
-)
+from src.materials.database_path import DB_PATH
 
 
 # Calculate thermal diffusivity

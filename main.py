@@ -16,6 +16,8 @@ from src.ui.cfd_analyzer_page import CFDAnalyzerPage
 from src.ui.report_generator_page import ReportGeneratorPage
 from src.ui.release_refinement import AboutPage, app_icon
 from src.ui.rc2_ui import panelize, prepare_class
+from PySide6.QtWidgets import QComboBox
+from src.ui.theme_manager import ThemeManager
 for _cls in (HeatTransferPage, HeatSinkPage, DimensionlessPage):
     prepare_class(_cls)
 
@@ -189,6 +191,21 @@ class ThermoForge(QMainWindow):
                 )
 
         side_layout.addStretch()
+        appearance_label = QLabel("APPEARANCE")
+        appearance_label.setStyleSheet(
+            "font-size: 11px; font-weight: bold;"
+            "color: #94A3B8;"
+        )
+
+        self.theme_selector = QComboBox()
+        self.theme_selector.addItem("Follow System Theme", "system")
+        self.theme_selector.addItem("Light Mode", "light")
+        self.theme_selector.addItem("Dark Mode", "dark")
+        self.theme_selector.setMinimumHeight(36)
+
+        side_layout.addWidget(appearance_label)
+        side_layout.addWidget(self.theme_selector)
+        side_layout.addSpacing(12)
 
         version = QLabel("ThermoForge v1.0.0-rc2")
         version.setStyleSheet(
@@ -208,6 +225,25 @@ class ThermoForge(QMainWindow):
 
         panelize(self)
         self.switch_page(0)
+        self.theme_manager = ThemeManager(self)
+
+        theme_index = self.theme_selector.findData(
+            self.theme_manager.mode
+        )
+
+        self.theme_selector.setCurrentIndex(
+            max(0, theme_index)
+        )
+
+        self.theme_selector.currentIndexChanged.connect(
+            lambda _: self.theme_manager.apply(
+                self.theme_selector.currentData()
+            )
+        )
+
+        self.theme_manager.apply(
+            self.theme_selector.currentData()
+        )
 
         self.statusBar().showMessage(
             "System Ready | Offline Mode | Release Candidate"

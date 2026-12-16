@@ -125,7 +125,7 @@ def _word(d,path):
     from docx.oxml.ns import qn
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     from PIL import Image
-    doc=Document(); sec=doc.sections[0];sec.page_width=Mm(210);sec.page_height=Mm(297);sec.left_margin=sec.right_margin=Mm(20)
+    doc=Document(str(__import__("pathlib").Path(__file__).resolve().parents[2] / "data" / "report_template.docx")); sec=doc.sections[0];sec.page_width=Mm(210);sec.page_height=Mm(297);sec.left_margin=sec.right_margin=Mm(20)
     sec.top_margin=sec.bottom_margin=Mm(20)
     normal=doc.styles['Normal'];normal.font.name='Calibri';normal.font.size=Pt(10.5)
     for name in ['Title','Heading 1','Heading 2']:doc.styles[name].font.color.rgb=RGBColor.from_string('173554')

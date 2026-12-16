@@ -66,3 +66,13 @@ assets/screenshots/report-generator.png
 # Nuitka native compilation output
 /nuitka_output/
 /nuitka-crash-report.xml
+/msix_package/
+/msix_output/
+
+/msix_package/
+/msix_output/
+/msix_diagnostic/
+/msix_test/
+/msix_tzdata_backup/
+/msix_docx_backup/
+/msix_build_log.txt
