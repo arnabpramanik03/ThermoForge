@@ -61,3 +61,5 @@ assets/screenshots/report-generator.png
 
 # Local build configuration backups
 *.spec.bak
+# Windows installer output
+/installer/
