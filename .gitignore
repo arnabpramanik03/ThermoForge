@@ -63,3 +63,6 @@ assets/screenshots/report-generator.png
 *.spec.bak
 # Windows installer output
 /installer/
+# Nuitka native compilation output
+/nuitka_output/
+/nuitka-crash-report.xml
