@@ -29,18 +29,94 @@ class ScientificSpinBox(QDoubleSpinBox):
     def fixup(self,text):
         return self.textFromValue(self.value())
 
+
 class AboutPage(QWidget):
     def __init__(self):
         super().__init__()
-        layout=QVBoxLayout(self); layout.setContentsMargins(32,28,32,28); layout.setSpacing(16)
-        icon=QLabel(); icon.setPixmap(app_icon().pixmap(84,84)); layout.addWidget(icon)
-        title=QLabel("ThermoForge"); title.setStyleSheet("font-size:34px;font-weight:bold;color:#38BDF8"); layout.addWidget(title)
-        for t in ("Engineering Analysis Studio | v1.0.0 release candidate 2",
-                  "Developed by Arnab Pramanik • Mechanical Engineering • GKCIET",
-                  "Offline desktop workspace for heat transfer, heat sinks, dimensionless numbers, materials, CFD post-processing and reporting.",
-                  "Engineering outputs depend on valid inputs, applicable models and verified material properties. Verify results independently; this is not a CFD solver or a certified design tool.",
-                  "Designed for engineering education, academic research, thermal analysis, and numerical data visualization."):
-            label=QLabel(t); label.setWordWrap(True); layout.addWidget(label)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(32, 28, 32, 28)
+        layout.setSpacing(16)
+
+        icon = QLabel()
+        icon.setPixmap(app_icon().pixmap(84, 84))
+        layout.addWidget(icon)
+
+        title = QLabel("ThermoForge")
+        title.setStyleSheet(
+            "font-size:34px;font-weight:bold;color:#38BDF8"
+        )
+        layout.addWidget(title)
+
+        subtitle = QLabel(
+            "Engineering Analysis Studio | v1.0.0 release candidate 2"
+        )
+        subtitle.setWordWrap(True)
+        layout.addWidget(subtitle)
+
+        description = QLabel(
+            "Offline desktop workspace for heat transfer, heat sinks, "
+            "dimensionless numbers, materials, CFD post-processing "
+            "and reporting."
+        )
+        description.setWordWrap(True)
+        layout.addWidget(description)
+
+        separator = QFrame()
+        separator.setFrameShape(QFrame.Shape.HLine)
+        layout.addWidget(separator)
+
+        team = QLabel("Development Team")
+        team.setStyleSheet(
+            "font-size:20px;font-weight:bold;color:#38BDF8"
+        )
+        layout.addWidget(team)
+
+        developer = QLabel(
+            "<b>Arnab Pramanik</b><br>"
+            "Founder &amp; Lead Developer<br>"
+            "Mechanical Engineering | GKCIET<br>"
+            '<a style="color:#38BDF8;" '
+            'href="https://github.com/arnabpramanik03">'
+            "GitHub: @arnabpramanik03</a>"
+        )
+        developer.setTextFormat(Qt.TextFormat.RichText)
+        developer.setOpenExternalLinks(True)
+        developer.setWordWrap(True)
+        layout.addWidget(developer)
+
+        collaborator = QLabel(
+            "<b>Alipsa Basu</b><br>"
+            "Research &amp; Development Contributor<br>"
+            "Project Collaborator<br>"
+            "Mechanical Engineering | GKCIET<br>"
+            '<a style="color:#38BDF8;" '
+            'href="https://github.com/alipsabasu25">'
+            "GitHub: @alipsabasu25</a>"
+        )
+        collaborator.setTextFormat(Qt.TextFormat.RichText)
+        collaborator.setOpenExternalLinks(True)
+        collaborator.setWordWrap(True)
+        layout.addWidget(collaborator)
+
+        separator2 = QFrame()
+        separator2.setFrameShape(QFrame.Shape.HLine)
+        layout.addWidget(separator2)
+
+        for text in (
+            "Engineering outputs depend on valid inputs, applicable "
+            "models and verified material properties. Verify results "
+            "independently; this is not a CFD solver or a certified "
+            "design tool.",
+
+            "Designed for engineering education, academic research, "
+            "thermal analysis, and numerical data visualization."
+        ):
+            label = QLabel(text)
+            label.setWordWrap(True)
+            layout.addWidget(label)
+
         layout.addStretch()
+
 
 # ThermoForge release refinement rc2

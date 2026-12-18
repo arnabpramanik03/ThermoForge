@@ -246,6 +246,14 @@ Interests: Thermal Engineering, CFD, Numerical Simulation, Scientific Computing,
 
 ---
 
+## Development Team
+
+| Name | Role | Affiliation | GitHub |
+| :--- | :--- | :--- | :--- |
+| **Arnab Pramanik** | Founder & Lead Developer | Mechanical Engineering, GKCIET | [@arnabpramanik03](https://github.com/arnabpramanik03) |
+| **Alipsa Basu** | Research & Development Contributor, Project Collaborator | Mechanical Engineering, GKCIET | [@alipsabasu25](https://github.com/alipsabasu25) |
+
+
 ## License
 
 **Copyright © 2026 Arnab Pramanik. All Rights Reserved.**
