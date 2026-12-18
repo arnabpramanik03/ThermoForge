@@ -1,3 +1,4 @@
+
 <p align="center">
   <img src="assets/logo.png" alt="ThermoForge Logo" width="140">
 </p>
@@ -17,192 +18,147 @@
   <img src="https://img.shields.io/badge/Platform-Windows-0078D6" alt="Platform">
   <img src="https://img.shields.io/badge/Status-Release%20Candidate-orange" alt="Status">
   <img src="https://img.shields.io/badge/Mode-Offline-success" alt="Mode">
+  <img src="https://img.shields.io/badge/License-Proprietary-lightgrey" alt="License">
 </p>
 
 ---
 
 ## Overview
 
-**ThermoForge Engineering Analysis Studio** is an integrated desktop application designed for thermal engineering, numerical analysis, scientific visualization, CFD data post-processing, and engineering documentation.
+**ThermoForge Engineering Analysis Studio** is an integrated Windows desktop application designed for thermal engineering, numerical analysis, scientific visualization, CFD data post-processing, and engineering documentation.
 
-The application brings multiple engineering analysis tools into a unified, offline, user-friendly environment for students, researchers, and engineering professionals.
+ThermoForge combines analytical engineering calculations, material property management, numerical data analysis, and automated technical reporting within a unified offline workspace.
+
+The application is designed for engineering students, academic researchers, and engineering professionals working with thermal systems, numerical simulations, and scientific data.
+
+## Table of Contents
+
+- [Key Features](#key-features)
+- [Engineering Modules](#engineering-modules)
+- [Material Database](#material-database)
+- [CFD Data Analyzer](#cfd-data-analyzer)
+- [Report Generator](#report-generator)
+- [Technology Stack](#technology-stack)
+- [Application Screenshots](#application-screenshots)
+- [Project Structure](#project-structure)
+- [Installation](#installation)
+- [Development Roadmap](#development-roadmap)
+- [Release Status](#release-status)
+- [Development Team](#development-team)
+- [Engineering Disclaimer](#engineering-disclaimer)
+- [License](#license)
+
+---
 
 ## Key Features
 
-- Modern dark-themed graphical user interface
+- Integrated thermal engineering analysis workspace
+- Modern graphical interface with adaptive light and dark themes
 - Analytical engineering calculations
-- Interactive scientific graphs
-- Material property management
-- CFD data post-processing
-- Automated engineering report generation
-- PDF, Word, Excel, and CSV export
-- Responsive interface and collapsible navigation
-- Offline operation
+- Interactive scientific graphs and numerical visualization
+- Engineering material property management
+- CFD data post-processing and comparative analysis
+- Automated technical report generation
+- PDF, Word, Excel, and CSV export capabilities
+- Responsive layouts and collapsible navigation
+- Local SQLite-based data storage
+- Offline operation without external API dependencies
 
 ## Engineering Modules
 
 | Module | Functionality |
-|---|---|
-| Dashboard | Centralized engineering workspace |
-| Heat Transfer | Conduction, convection, and radiation calculations |
-| Heat Sink Analysis | Thermal performance and heat sink calculations |
-| Dimensionless Numbers | Engineering dimensionless parameter calculations |
-| Material Database | Material properties, comparison, and custom records |
-| CFD Data Analyzer | Numerical data analysis and scientific visualization |
-| Report Generator | Engineering documentation and technical reports |
+| :--- | :--- |
+| **Dashboard** | Centralized engineering workspace and module navigation |
+| **Heat Transfer** | Conduction, convection, and radiation calculations |
+| **Heat Sink Analysis** | Heat sink geometry and thermal performance calculations |
+| **Dimensionless Numbers** | Calculation of engineering dimensionless parameters |
+| **Material Database** | Material properties, scientific comparison, and custom records |
+| **CFD Data Analyzer** | Numerical data analysis, validation, and scientific visualization |
+| **Report Generator** | Automated engineering documentation and technical reporting |
+| **About** | Application information and development team credits |
 
 ## Material Database
 
-The development version includes 150 reference material records covering different engineering material categories.
+ThermoForge includes 150 reference material records covering different engineering material categories.
 
-Features include:
+### Capabilities
 
 - Material search and category filtering
 - Thermal and physical property comparison
 - Custom material creation, editing, and deletion
-- SQLite-based local storage
-- Excel and CSV export
+- SQLite-based local data management
 - Scientific graph visualization
+- Linear and logarithmic graph scales
+- Excel and CSV export
 
-Reference properties are preliminary and should be independently verified before engineering design applications.
+Reference material properties are intended for preliminary engineering analysis and must be independently verified before practical design applications.
 
 ## CFD Data Analyzer
 
+The CFD Data Analyzer provides an integrated environment for processing numerical simulation results and engineering datasets.
+
+### Capabilities
+
 - CSV, TXT, and Excel data import
-- Statistical analysis
+- Statistical data analysis
 - Residual convergence visualization
-- Mesh sensitivity analysis
+- Mesh independence and sensitivity studies
 - Benchmark validation
 - Multi-case comparison
 - Thermal and flow calculations
 - Graph customization
-- Session management
+- Analysis session management
 - High-resolution graph export
 
-ThermoForge is a CFD post-processing application, not a standalone CFD solver.
+ThermoForge is a CFD post-processing and analytical application. It does not replace a dedicated CFD solver.
 
 ## Report Generator
 
+The Report Generator supports structured engineering documentation and professional technical reporting.
+
+### Capabilities
+
 - Engineering report templates
-- Automatic report population for supported analyses
+- Automatic report population from supported analysis modules
 - Editable report content
 - Scientific equations and numerical tables
 - Graph and image attachments
 - Professional cover pages
-- PDF and editable Word export
+- PDF document generation
+- Editable Microsoft Word document export
 
 ## Technology Stack
 
 | Technology | Purpose |
-|---|---|
+| :--- | :--- |
 | Python | Core application development |
-| PySide6 | Desktop graphical interface |
-| Matplotlib | Scientific visualization |
-| NumPy | Numerical operations |
-| SQLite | Material database |
-| OpenPyXL | Excel export |
-| ReportLab | PDF generation |
-| Python-docx | Word document generation |
+| PySide6 | Desktop graphical user interface |
+| NumPy | Numerical computation |
+| SciPy | Scientific computing |
+| Pandas | Engineering data processing |
+| Matplotlib | Scientific plotting and visualization |
+| SQLite | Local material database |
+| OpenPyXL | Excel document export |
+| ReportLab | PDF document generation |
+| Python-docx | Microsoft Word document generation |
 | PyInstaller | Windows executable packaging |
+| Inno Setup | Windows installer configuration |
+| Git & GitHub | Version control and project collaboration |
 
-## Application Screenshots
-
-Application screenshots will be added here.
-
-## Project Structure
-
-```text
-ThermoForge/
-├── src/
-│   ├── materials/
-│   ├── ui/
-│   └── visualization/
-├── main.py
-├── requirements.txt
-├── README.md
-├── CHANGELOG.md
-└── LICENSE
-```
-
-## Installation
-
-Clone the repository or download the source code.
-
-Create a Python virtual environment:
-
-```powershell
-python -m venv .venv
-```
-
-Activate the environment:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Install the required dependencies:
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-Launch the application:
-
-```powershell
-python main.py
-```
-
-**Note:** Public database initialization and resource packaging are currently being prepared. Some modules may require additional local resources.
-
-## Development Roadmap
-
-- [x] Core engineering analysis modules
-- [x] Material database development
-- [x] CFD data post-processing
-- [x] Scientific graph export
-- [x] PDF and Word report generation
-- [x] Initial Windows executable build
-- [ ] Complete standalone application testing
-- [ ] Public reference database distribution
-- [ ] Windows security review
-- [ ] Professional Windows setup installer
-- [ ] Stable v1.0.0 release
-- [ ] Expanded engineering analysis capabilities
-
-## Release Status
-
-**Current version:** v1.0.0 RC2
-
-ThermoForge is currently under active development. The initial Windows executable has been generated and submitted to Microsoft Security Intelligence for review.
-
-The standalone executable is not yet available as a verified public release.
-
-## Engineering Disclaimer
-
-ThermoForge is intended for educational, research, and preliminary engineering analysis purposes.
-
-Users must independently validate numerical results, material properties, assumptions, and boundary conditions before applying them to safety-critical or industrial engineering systems.
-
-## Developer
-
-**Arnab Pramanik**
-
-B.Tech — Mechanical Engineering
-
-Ghani Khan Choudhury Institute of Engineering and Technology (GKCIET), India
-
-Interests: Thermal Engineering, CFD, Numerical Simulation, Scientific Computing, and Engineering Software Development.
-
+---
 
 ## Application Screenshots
 
 ### 1. Engineering Dashboard
+
 ![Engineering Dashboard](assets/screenshots/dashboard.png)
 
 ### 2. Heat Transfer Analysis
+
 ![Heat Transfer Analysis](assets/screenshots/heat-transfer.png)
 
 ### 3. Heat Sink Analysis
+
 **Geometry and Operating Parameters**
 
 ![Heat Sink Parameters](assets/screenshots/heat-sink-input.png)
@@ -212,18 +168,33 @@ Interests: Thermal Engineering, CFD, Numerical Simulation, Scientific Computing,
 ![Heat Sink Results](assets/screenshots/heat-sink-results.png)
 
 ### 4. Dimensionless Numbers
+
+**Input Parameters**
+
 ![Dimensionless Numbers](assets/screenshots/dimensionless-input.png)
+
+**Results and Flow Regime Visualization**
 
 ![Flow Regime Visualization](assets/screenshots/dimensionless-results.png)
 
 ### 5. Engineering Material Database
+
+**Material Database Interface**
+
 ![Material Database](assets/screenshots/material-database.png)
 
+**Material Properties**
+
 ![Material Properties](assets/screenshots/material-table.png)
+
+**Thermal Conductivity Comparison**
 
 ![Thermal Conductivity Comparison](assets/screenshots/material-comparison.png)
 
 ### 6. CFD Data Analyzer
+
+**CFD Analysis Workspace**
+
 ![CFD Data Analyzer](assets/screenshots/cfd-data-analyzer.png)
 
 **Residual Convergence Analysis**
@@ -238,21 +209,200 @@ Interests: Thermal Engineering, CFD, Numerical Simulation, Scientific Computing,
 
 ![Benchmark Validation](assets/screenshots/cfd-validation.png)
 
-> CFD screenshots demonstrate application functionality using synthetic demonstration datasets.
-
+> CFD screenshots demonstrate application functionality using synthetic demonstration datasets. They should not be interpreted as independently validated research results.
 
 ### 7. About ThermoForge
+
 ![About ThermoForge](assets/screenshots/about.png)
+
+---
+
+## Project Structure
+
+```text
+ThermoForge/
+│
+├── assets/
+│   ├── screenshots/
+│   ├── logo.png
+│   └── ThermoForge.ico
+│
+├── data/
+│   ├── cfd_samples/
+│   ├── materials.db
+│   └── report_template.docx
+│
+├── src/
+│   ├── cfd/
+│   ├── materials/
+│   ├── thermal/
+│   ├── ui/
+│   └── visualization/
+│
+├── main.py
+├── requirements.txt
+├── ThermoForge.spec
+├── ThermoForge_Installer.iss
+├── version_info.txt
+├── README.md
+├── CHANGELOG.md
+├── LICENSE
+└── .gitignore
+```
+
+| Directory | Description |
+| :--- | :--- |
+| `assets/` | Application branding and screenshots |
+| `data/` | Material database, sample datasets, and report template |
+| `src/cfd/` | CFD data processing and analytical backend |
+| `src/materials/` | Material database management and export utilities |
+| `src/thermal/` | Thermal engineering calculation modules |
+| `src/ui/` | Application interface and report generation components |
+| `src/visualization/` | Scientific visualization and graph export utilities |
+
+## Installation
+
+### Prerequisites
+
+- Windows operating system
+- Compatible Python 3 installation
+- Git
+- Internet connection for initial dependency installation
+
+Visual Studio Code is recommended for development but is not required to execute the Python application.
+
+### 1. Clone the Repository
+
+Authorized collaborators can clone the repository using:
+
+```powershell
+git clone https://github.com/arnabpramanik03/ThermoForge.git
+cd ThermoForge
+```
+
+Repository access and GitHub authentication may be required.
+
+### 2. Create a Virtual Environment
+
+```powershell
+python -m venv .venv
+```
+
+### 3. Install Dependencies
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 4. Launch ThermoForge
+
+```powershell
+.\.venv\Scripts\python.exe main.py
+```
+
+These commands use the virtual environment directly without requiring PowerShell activation.
+
+> The source installation workflow is intended for authorized development and testing. Dependency compatibility and clean-environment installation are subject to ongoing release validation.
+
+## Development Roadmap
+
+### Implemented
+
+- [x] Core engineering analysis modules
+- [x] Heat transfer and heat sink calculations
+- [x] Dimensionless number calculations
+- [x] Engineering material database
+- [x] Custom material management
+- [x] CFD data post-processing
+- [x] Scientific graph visualization and export
+- [x] Automated engineering report generation
+- [x] PDF and Word document export
+- [x] Responsive application layouts
+- [x] Adaptive light and dark themes
+- [x] Initial Windows executable build
+- [x] Windows installer configuration
+- [x] Development team integration
+
+### In Progress and Planned
+
+- [ ] Clean-environment installation validation
+- [ ] Expanded automated testing
+- [ ] Material property source verification
+- [ ] Standalone executable compatibility testing
+- [ ] Windows security and signing resolution
+- [ ] Third-party distribution licensing review
+- [ ] Verified Windows installer distribution
+- [ ] Microsoft Store distribution evaluation
+- [ ] Stable v1.0.0 release
+- [ ] Expanded engineering analysis capabilities
+
+## Release Status
+
+| Parameter | Status |
+| :--- | :--- |
+| Current Version | v1.0.0 RC2 |
+| Development Stage | Release Candidate |
+| Target Platform | Windows |
+| Source Development | Active |
+| Executable Packaging | Initial build completed |
+| Windows Security Compatibility | Under investigation |
+| Verified Public Distribution | Pending |
+| Microsoft Store Availability | Not yet published |
+| License | Proprietary |
+
+ThermoForge is currently under active development.
+
+An initial Windows executable has been generated and submitted to Microsoft Security Intelligence for review. Windows application trust and signing compatibility remain under investigation.
+
+A verified public standalone release is not yet available.
+
+Release history and development updates are documented in the [CHANGELOG](CHANGELOG.md).
 
 ---
 
 ## Development Team
 
-| Name | Role | Affiliation | GitHub |
-| :--- | :--- | :--- | :--- |
-| **Arnab Pramanik** | Founder & Lead Developer | Mechanical Engineering, GKCIET | [@arnabpramanik03](https://github.com/arnabpramanik03) |
-| **Alipsa Basu** | Research & Development Contributor, Project Collaborator | Mechanical Engineering, GKCIET | [@alipsabasu25](https://github.com/alipsabasu25) |
+### Arnab Pramanik
 
+**Founder & Lead Developer**
+
+Mechanical Engineering  
+Ghani Khan Choudhury Institute of Engineering and Technology (GKCIET), India
+
+[![GitHub](https://img.shields.io/badge/GitHub-arnabpramanik03-181717?logo=github)](https://github.com/arnabpramanik03)
+
+### Alipsa Basu
+
+**Research & Development Contributor**  
+**Project Collaborator**
+
+Mechanical Engineering  
+Ghani Khan Choudhury Institute of Engineering and Technology (GKCIET), India
+
+[![GitHub](https://img.shields.io/badge/GitHub-alipsabasu25-181717?logo=github)](https://github.com/alipsabasu25)
+
+### Project Collaboration
+
+ThermoForge development is managed through GitHub-based version control and authorized project collaboration.
+
+Contributors are encouraged to use dedicated development branches, documented changes, and pull requests for review before integration into the main development branch.
+
+## Engineering Disclaimer
+
+ThermoForge is intended for educational purposes, academic research, scientific data visualization, and preliminary engineering analysis.
+
+Users must independently validate:
+
+- Numerical calculations and analytical models
+- Material properties and reference data
+- Engineering assumptions
+- Boundary conditions and input parameters
+- Numerical simulation results
+
+ThermoForge is not a certified engineering design tool or a replacement for professional engineering judgment.
+
+The software should not be used as the sole basis for safety-critical or industrial engineering decisions.
 
 ## License
 
@@ -260,18 +410,22 @@ Interests: Thermal Engineering, CFD, Numerical Simulation, Scientific Computing,
 
 ThermoForge Engineering Analysis Studio is proprietary software.
 
-Unauthorized reproduction, modification, redistribution,
-or commercial use is prohibited except as permitted by
-the applicable license or with prior written permission
-from the copyright holder.
+Unauthorized use, reproduction, modification, redistribution, or commercial exploitation is prohibited except as permitted by the applicable license, applicable law, or prior written permission from the copyright holder.
 
 For complete licensing terms, refer to the [LICENSE](LICENSE) file.
 
-Third-party libraries remain subject to their respective licenses.
+Third-party libraries, dependencies, and externally sourced materials remain subject to their respective licenses and terms.
 
 ---
 
-**ThermoForge Engineering Analysis Studio**
+<p align="center">
+  <b>ThermoForge Engineering Analysis Studio</b>
+</p>
 
-*Integrating Engineering, Computation, and Innovation.*
+<p align="center">
+  <i>Integrating Engineering, Computation, and Innovation.</i>
+</p>
 
+<p align="center">
+  Copyright © 2026 Arnab Pramanik. All Rights Reserved.
+</p>
