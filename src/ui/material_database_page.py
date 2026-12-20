@@ -1,4 +1,6 @@
 
+from PySide6.QtGui import QCursor
+from PySide6.QtWidgets import QStyle, QStyleOptionViewItem
 from PySide6.QtWidgets import (
     QFileDialog, QWidget, QVBoxLayout, QHBoxLayout,
     QLabel, QLineEdit, QComboBox,
@@ -295,7 +297,7 @@ class MaterialDatabasePage(QWidget):
 
         selection_help = QLabel(
             "Tick the checkbox next to each material name to compare it. "
-            "Selections are retained when you search or change categories."
+            "Click a material name to view its details. Selections are retained when you search or change categories."
         )
         selection_help.setWordWrap(True)
         selection_help.setStyleSheet("color: #94A3B8;")
@@ -303,6 +305,7 @@ class MaterialDatabasePage(QWidget):
 
         # Material properties table
         self.table = QTableWidget()
+        self.table.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.table.setColumnCount(6)
 
         self.table.setHorizontalHeaderLabels([
@@ -365,14 +368,19 @@ class MaterialDatabasePage(QWidget):
                 padding: 8px;
             }
 
+            QTableWidget::item:focus {
+                outline: none;
+                border: none;
+            }
+
             QTableWidget::item:selected {
                 background-color: #164E63;
             }
         """)
 
         layout.addWidget(self.table)
-        self.table.cellDoubleClicked.connect(
-            self.show_material_details
+        self.table.cellClicked.connect(
+            self.on_material_name_clicked
         )
         self.add_button.clicked.connect(self.add_material)
         self.edit_button.clicked.connect(self.edit_material)
@@ -752,6 +760,37 @@ class MaterialDatabasePage(QWidget):
 
         self.figure.tight_layout()
         self.canvas.draw_idle()
+
+    def on_material_name_clicked(self, row, column):
+        if column != 0:
+            return
+
+        item = self.table.item(row, column)
+        if item is None:
+            return
+
+        index = self.table.indexFromItem(item)
+        option = QStyleOptionViewItem()
+        option.initFrom(self.table.viewport())
+        option.rect = self.table.visualRect(index)
+        option.features = QStyleOptionViewItem.ViewItemFeature.HasCheckIndicator
+        option.checkState = item.checkState()
+
+        checkbox_rect = self.table.style().subElementRect(
+            QStyle.SubElement.SE_ItemViewItemCheckIndicator,
+            option,
+            self.table
+        )
+
+        position = self.table.viewport().mapFromGlobal(QCursor.pos())
+
+        if not option.rect.contains(position):
+            return
+
+        if checkbox_rect.adjusted(-4, -4, 4, 4).contains(position):
+            return
+
+        self.show_material_details(row, column)
 
     def show_material_details(self, row, column):
 
