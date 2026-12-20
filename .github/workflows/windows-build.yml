@@ -1,3 +1,4 @@
+
 name: ThermoForge Windows Build
 
 on:
@@ -6,10 +7,23 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: thermoforge-windows-build
+  cancel-in-progress: false
+
 jobs:
-  preflight:
+  build:
+    name: Build ThermoForge Windows x64
     runs-on: windows-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        shell: pwsh
+
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PIP_NO_CACHE_DIR: "1"
 
     steps:
       - name: Checkout private repository
@@ -17,26 +31,141 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Verify build configuration
-        shell: pwsh
+      - name: Verify required files
         run: |
-          $ErrorActionPreference = "Stop"
-
           $Required = @(
-              "main.py",
-              "requirements-lock.txt",
-              "requirements-build.txt",
-              "ThermoForge_Final.spec",
-              "assets/ThermoForge.ico",
-              "data/materials.db",
-              "data/report_template.docx"
+            "main.py",
+            "requirements-lock.txt",
+            "requirements-build.txt",
+            "ThermoForge_Final.spec",
+            "version_info.txt",
+            "LICENSE",
+            "assets/logo.png",
+            "assets/ThermoForge.ico",
+            "data/materials.db",
+            "data/cfd_samples",
+            "data/report_template.docx",
+            "RuntimeLicenses"
           )
 
           foreach ($File in $Required) {
-              if (-not (Test-Path $File)) {
-                  throw "Missing required file: $File"
-              }
-              Write-Host "PASS: $File"
+            if (-not (Test-Path $File)) {
+              throw "Missing required file: $File"
+            }
+            Write-Host "PASS: $File"
           }
 
-          Write-Host "Preflight completed successfully."
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.11"
+          architecture: "x64"
+
+      - name: Install pinned dependencies
+        run: |
+          python --version
+          python -m pip install -r requirements-lock.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+          python -m pip install -r requirements-build.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+          python -m pip check
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Validate application environment
+        run: |
+          python -m compileall -q main.py src
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+          python -c "from PySide6.QtCore import qVersion; from PySide6.QtWidgets import QApplication; import numpy, pandas, scipy, matplotlib, reportlab, docx, openpyxl; print('Qt:', qVersion()); print('Imports: PASS')"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+          python -c "import sqlite3; c=sqlite3.connect('file:data/materials.db?mode=ro', uri=True); assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'; c.close(); print('Database: PASS')"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Build Windows application
+        run: |
+          python -m PyInstaller --noconfirm --clean ThermoForge_Final.spec
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Verify packaged application
+        run: |
+          $Required = @(
+            "dist/ThermoForge/ThermoForge.exe",
+            "dist/ThermoForge/_internal",
+            "dist/ThermoForge/_internal/data/materials.db",
+            "dist/ThermoForge/_internal/data/report_template.docx",
+            "dist/ThermoForge/_internal/ThirdPartyLicenses",
+            "dist/ThermoForge/_internal/LICENSE",
+            "dist/ThermoForge/_internal/PySide6/Qt6Core.dll",
+            "dist/ThermoForge/_internal/PySide6/Qt6Widgets.dll"
+          )
+
+          foreach ($File in $Required) {
+            if (-not (Test-Path $File)) {
+              throw "Missing packaged file: $File"
+            }
+            Write-Host "PASS: $File"
+          }
+
+      - name: Application launch smoke test
+        run: |
+          $Exe = Resolve-Path "dist/ThermoForge/ThermoForge.exe"
+          $Folder = Split-Path $Exe
+
+          $Process = Start-Process `
+            -FilePath $Exe `
+            -WorkingDirectory $Folder `
+            -PassThru
+
+          try {
+            Start-Sleep -Seconds 20
+            $Process.Refresh()
+
+            if ($Process.HasExited) {
+              throw "Application exited early. Exit code: $($Process.ExitCode)"
+            }
+
+            Write-Host "Application process remained running: PASS"
+          }
+          finally {
+            if (-not $Process.HasExited) {
+              Stop-Process -Id $Process.Id -Force
+            }
+          }
+
+      - name: Create portable package and checksums
+        run: |
+          New-Item -ItemType Directory -Path release-output -Force | Out-Null
+
+          $Zip = "release-output/ThermoForge_Windows_x64_Test.zip"
+
+          Compress-Archive `
+            -Path "dist/ThermoForge" `
+            -DestinationPath $Zip `
+            -CompressionLevel Optimal
+
+          $Hash = (Get-FileHash $Zip -Algorithm SHA256).Hash
+
+          "$Hash  ThermoForge_Windows_x64_Test.zip" |
+            Set-Content "release-output/SHA256SUMS.txt" -Encoding ascii
+
+          Get-AuthenticodeSignature "dist/ThermoForge/ThermoForge.exe" |
+            Select-Object Status, StatusMessage |
+            Out-File "release-output/SignatureStatus.txt"
+
+          git rev-parse HEAD |
+            Set-Content "release-output/BuildCommit.txt"
+
+          Get-ChildItem release-output |
+            Select-Object Name, Length
+
+      - name: Upload private Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ThermoForge-Windows-x64-Test
+          path: release-output/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
