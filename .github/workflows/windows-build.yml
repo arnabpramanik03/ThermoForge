@@ -1,0 +1,42 @@
+name: ThermoForge Windows Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: windows-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout private repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify build configuration
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $Required = @(
+              "main.py",
+              "requirements-lock.txt",
+              "requirements-build.txt",
+              "ThermoForge_Final.spec",
+              "assets/ThermoForge.ico",
+              "data/materials.db",
+              "data/report_template.docx"
+          )
+
+          foreach ($File in $Required) {
+              if (-not (Test-Path $File)) {
+                  throw "Missing required file: $File"
+              }
+              Write-Host "PASS: $File"
+          }
+
+          Write-Host "Preflight completed successfully."
