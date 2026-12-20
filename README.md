@@ -84,6 +84,8 @@ ThermoForge includes 150 reference material records covering different engineeri
 ### Capabilities
 
 - Material search and category filtering
+- Single-click material details
+- Improved material selection highlighting
 - Thermal and physical property comparison
 - Custom material creation, editing, and deletion
 - SQLite-based local data management
@@ -353,11 +355,15 @@ These commands use the virtual environment directly without requiring PowerShell
 
 ThermoForge is currently under active development.
 
-An initial Windows executable has been generated and submitted to Microsoft Security Intelligence for review. Windows application trust and signing compatibility remain under investigation.
+Windows executable builds have been generated and submitted to Microsoft Security Intelligence for review. Python runtime operation has been tested successfully. Standalone executable compatibility with Windows Smart App Control remains under investigation.
 
 A verified public standalone release is not yet available.
 
 Release history and development updates are documented in the [CHANGELOG](CHANGELOG.md).
+
+**Release page:** [ThermoForge v1.0.0 RC2](https://github.com/arnabpramanik03/ThermoForge/releases/tag/v1.0.0-rc2)
+
+Repository access is currently restricted to authorized collaborators.
 
 ---
 
