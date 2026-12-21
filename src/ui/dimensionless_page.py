@@ -179,18 +179,20 @@ class DimensionlessPage(QWidget):
         buttons = QHBoxLayout()
 
         calculate_button = QPushButton("Calculate")
+        calculate_button.setMinimumHeight(48)
         calculate_button.setStyleSheet(
             "background-color: #036B91;"
             "color: white; font-weight: bold;"
-            "border-radius: 6px; padding: 12px;"
+            "border-radius: 6px; padding: 6px 16px;"
         )
         calculate_button.clicked.connect(self.calculate)
 
         reset_button = QPushButton("Reset")
+        reset_button.setMinimumHeight(48)
         reset_button.setStyleSheet(
             "background-color: #334155;"
             "color: white; border-radius: 6px;"
-            "padding: 12px;"
+            "padding: 6px 16px;"
         )
         reset_button.clicked.connect(self.load_model)
 

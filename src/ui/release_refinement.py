@@ -49,7 +49,7 @@ class AboutPage(QWidget):
         layout.addWidget(title)
 
         subtitle = QLabel(
-            "Engineering Analysis Studio | v1.0.0 release candidate 2"
+            "Engineering Analysis Studio | v1.0.0 RC2"
         )
         subtitle.setWordWrap(True)
         layout.addWidget(subtitle)

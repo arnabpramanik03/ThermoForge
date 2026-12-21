@@ -36,7 +36,12 @@ def wrap_backend(fn):
             if len(state['calls'])<20:
                 try:
                     bound=inspect.signature(fn).bind(*args,**kwargs);bound.apply_defaults()
-                    state['calls'].append({'name':fn.__module__+'.'+fn.__name__,'inputs':{k:printable(v) for k,v in bound.arguments.items()},'result':printable(result),'expressions':eq})
+                    def raw(v):
+                        if isinstance(v,(str,int,float,bool)) or v is None:return v
+                        if isinstance(v,Mapping):return {str(k):raw(x) for k,x in v.items() if isinstance(x,(str,int,float,bool)) or x is None}
+                        return None  # arrays are represented by captured graphs, not prose
+                    state['calls'].append({'name':fn.__module__+'.'+fn.__name__,'inputs':{k:printable(v) for k,v in bound.arguments.items()},'result':printable(result),'expressions':eq,
+                        'raw_inputs':{k:raw(v) for k,v in bound.arguments.items()},'raw_result':raw(result)})
                 except Exception:pass
         return result
     call._tf_rc2_wrapped=True
@@ -47,11 +52,20 @@ def wrap_method(fn):
     def call(self,*args,**kwargs):
         if ACTIVE.get() is not None:return fn(self,*args,**kwargs)
         self._tf_rc2_snapshot=None
+        self._tf_scientific_key=None
         state={'method':fn.__name__,'calls':[],'total':0,'time':datetime.now().isoformat(timespec='seconds')}
         token=ACTIVE.set(state)
         try:
             result=fn(self,*args,**kwargs)
-            if state['calls']:self._tf_rc2_snapshot=state
+            if state['calls']:
+                self._tf_rc2_snapshot=state
+                try:
+                    from src.ui.scientific_bridge import on_thermal_completed
+                    on_thermal_completed(self,state)
+                except Exception as exc:
+                    # Keep successful calculations even if the report subsystem fails.
+                    w=self.window()
+                    if hasattr(w,'statusBar'):w.statusBar().showMessage('Automatic report capture failed: '+str(exc),12000)
             return result
         finally:ACTIVE.reset(token)
     return call

@@ -11,7 +11,7 @@ def format_cell(value):
     if isinstance(value,float):return format(value,'.12g')
     return str(value)
 
-def snapshot_attachments(frame, caption, figure=None):
+def snapshot_attachments(frame, caption, figure=None, *, graph_warnings=None):
     if frame.empty:raise ValueError("Run an analysis first.")
     if len(frame)>500:raise ValueError("Report tables are limited to 500 rows. Export the full results separately or reduce the dataset.")
     # Split wide result tables into groups of 7 fields with an explicit row index.
@@ -22,8 +22,13 @@ def snapshot_attachments(frame, caption, figure=None):
         rows.extend([[str(i)]+[format_cell(v) for v in record] for i,record in enumerate(part.itertuples(index=False,name=None),1)])
         attachments.append({"kind":"table","caption":caption+(f" | columns {start+1}–{start+len(part.columns)}" if len(frame.columns)>7 else ""), "rows":rows})
     if figure is not None:
-        buf=io.BytesIO();figure.savefig(buf,format="png",dpi=220,bbox_inches="tight")
-        attachments.append({"kind":"image","caption":caption+" | plot","data":base64.b64encode(buf.getvalue()).decode("ascii")})
+        from src.ui.publication_plot import capture_graph
+        warning=capture_graph(figure,caption+" | plot",attachments)
+        if warning:
+            if graph_warnings is not None:graph_warnings.append(warning)
+            else:
+                import logging
+                logging.getLogger(__name__).warning(warning)
     return attachments
 
 def numbered_lines(body):

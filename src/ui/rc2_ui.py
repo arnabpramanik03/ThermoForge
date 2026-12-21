@@ -27,37 +27,43 @@ def add_to_report(window,title,body,attachments):
     window.switch_page(6)
 
 def thermal_report(window,index,title):
-    p=actual_page(window,index);state=getattr(p,'_tf_rc2_snapshot',None)
-    body=build_body(title,state)
-    # Capture current visible graph only when available; identify its provenance separately.
-    attachments=plot_attachment(p,title+' | current displayed graph (verify it corresponds to the captured calculation)')
-    add_to_report(window,title+' analysis',body,attachments)
+    from src.ui.scientific_bridge import thermal_record, sync_report
+    p=actual_page(window,index)
+    state=getattr(p,'_tf_rc2_snapshot',None)
+    if not state:raise ValueError('Run a successful calculation first.')
+    key=getattr(p,'_tf_scientific_key',None)
+    engine=getattr(window,'_tf_scientific_report',None)
+    if not key or engine is None or key not in engine.runs:
+        key=thermal_record(p,state)
+    if not key:raise ValueError('No successful supported calculation is available.')
+    report=actual_page(window,6)
+    sync_report(report,window)
+    window.switch_page(6)
 
 def material_report(window):
-    p=actual_page(window,4)
-    chosen=p.get_comparison_materials()
-    if not chosen:
-        one=p.get_selected_material()
-        chosen=[one] if isinstance(one,dict) else []
-    if not chosen:raise ValueError('Check comparison materials or select a material row first.')
-    import pandas as pd
-    df=pd.DataFrame(chosen)
-    # Preserve available grade, values, sources and notes; do not invent missing values.
-    attachments=snapshot_attachments(df,'Selected material properties (database values; verify sources and reference conditions)')
-    add_to_report(window,'Material properties report',
-      '# Objective\nDocument selected material database records.\n# Material data\nSee attached source records and properties. Blank entries denote unavailable values.\n# Limitations\nRepresentative data are not certified design allowables.',attachments)
+    from src.ui.scientific_bridge import material_record,sync_report
+    if not material_record(actual_page(window,4),explicit=True):
+        raise ValueError('Check materials or select a material row first.')
+    report=actual_page(window,6)
+    sync_report(report,window)
+    window.switch_page(6)
 
 def cfd_report(window,calc=False):
+    from src.ui.scientific_bridge import sync_report,on_cfd_analysis,on_cfd_calc
     p=actual_page(window,5)
     if calc:
         if not p.calc_source:raise ValueError('Run a successful calculation first.')
-        title=p.calc_source; data=p.calc_result; fig=None
+        key=getattr(p,'_tf_calc_key',None)
+        # A failed automatic capture is reported, rather than using changed inputs.
     else:
         if not p.report_source:raise ValueError('Run a successful analysis first.')
-        title=p.report_source;data=p.result;fig=p.figure
-    at=snapshot_attachments(data,title,fig)
-    body='# Objective\nDocument a completed CFD post-processing operation.\n# Analysis settings\n'+title+'\n# Results\nSee attached results'+(' and plot.' if fig is not None else '.')+'\n# Limitations\nResidual targets and mesh sensitivity alone do not establish convergence or grid independence. Synthetic cases are demonstrations.'
-    add_to_report(window,'CFD engineering report',body,at)
+        key=getattr(p,'_tf_analysis_key',None)
+    engine=getattr(window,'_tf_scientific_report',None)
+    if not key or engine is None or key not in engine.runs:
+        raise ValueError('No captured result for this operation. Run the analysis again.')
+    report=actual_page(window,6)
+    sync_report(report,window)
+    window.switch_page(6)
 
 def guard(window,action):
     try:action()

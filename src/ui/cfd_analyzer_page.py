@@ -154,7 +154,18 @@ class CFDAnalyzerPage(QWidget):
         df=self.current(); term=self.filter.text().strip()
         if term: df=df[df.astype(str).apply(lambda s:s.str.contains(term,case=False,regex=False)).any(axis=1)]
         self.fill(self.preview,df)
-    def show_stats(self):self.fill(self.stats,b.statistics(self.current()))
+    def show_stats(self):
+        frame=b.statistics(self.current())
+        self.fill(self.stats,frame)
+        self._scientific_hook('on_cfd_stats',frame)
+
+    def _scientific_hook(self,name,*args):
+        try:
+            from src.ui import scientific_bridge
+            getattr(scientific_bridge,name)(self,*args)
+        except Exception as exc:
+            w=self.window()
+            if hasattr(w,'statusBar'):w.statusBar().showMessage('Automatic CFD reporting failed: '+str(exc),12000)
     def mode_changed(self,*_):
         mode=self.mode.currentText()
         self.series.setEnabled(mode=="Residual history"); self.cases.setEnabled(mode=="Multi-case comparison")
@@ -163,6 +174,7 @@ class CFDAnalyzerPage(QWidget):
         self.logy.setChecked(mode=="Residual history")
     def analyze(self):
         self.report_source=None
+        self._tf_analysis_key=None
         df=self.current(); x=self.x.currentText(); y=self.y.currentText(); mode=self.mode.currentText()
         if not x or not y:raise ValueError("Select columns")
         if mode in ("Mesh independence","Benchmark validation") and x==y:
@@ -237,11 +249,14 @@ class CFDAnalyzerPage(QWidget):
         if mode=="Residual history": self.report_source+=f" | target {self.target.value():.4g}"
         if skipped: self.report_source+=f" | {skipped} points hidden by logarithmic scale"
         self.status.setText(f"{mode}: {len(result)} result rows. {skipped} points excluded from plot by log scale. {subtitle}")
+        self._scientific_hook('on_cfd_analysis')
     def run_calc(self):
         self.calc_source=None
+        self._tf_calc_key=None
         values={k:v.text() for k,v in self.inputs.items()}
         self.calc_result=b.calculate(values); self.fill(self.calc_table,self.calc_result)
         self.calc_source="Thermal and flow calculation | "+", ".join(f"{k}={v}" for k,v in values.items() if v.strip())
+        self._scientific_hook('on_cfd_calc',values)
     def send_analysis_report(self):
         if not self.report_source or not self.figure.axes:raise ValueError("Run a successful analysis first.")
         from src.ui.rc2_ui import cfd_report

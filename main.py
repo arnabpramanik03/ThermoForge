@@ -1,5 +1,7 @@
 
 import sys
+from pathlib import Path
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget,
     QVBoxLayout, QHBoxLayout, QLabel,
@@ -7,19 +9,11 @@ from PySide6.QtWidgets import (
     QGridLayout
 )
 from PySide6.QtCore import Qt
-from src.ui.heat_transfer_page import HeatTransferPage
-from src.ui.heat_sink_page import HeatSinkPage
-from src.ui.dimensionless_page import DimensionlessPage
-from src.ui.material_database_page import MaterialDatabasePage
-from src.ui.cfd_analyzer_page import CFDAnalyzerPage
 
-from src.ui.report_generator_page import ReportGeneratorPage
 from src.ui.release_refinement import AboutPage, app_icon
-from src.ui.rc2_ui import panelize, prepare_class
+from src.ui.performance_upgrade import panelize_lazy, ensure_page
 from PySide6.QtWidgets import QComboBox
 from src.ui.theme_manager import ThemeManager
-for _cls in (HeatTransferPage, HeatSinkPage, DimensionlessPage):
-    prepare_class(_cls)
 
 class ThermoForge(QMainWindow):
 
@@ -155,40 +149,9 @@ class ThermoForge(QMainWindow):
             self.buttons.append(button)
 
             if index == 0:
-                self.pages.addWidget(
-                    self.create_dashboard()
-                )
-
-            elif index == 1:
-                self.pages.addWidget(
-                    HeatTransferPage()
-                )
-
-            elif index == 2:
-                self.pages.addWidget(
-                    HeatSinkPage()
-                )
-
-            elif index == 3:
-                self.pages.addWidget(
-                    DimensionlessPage()
-                )
-            elif index == 4:
-                self.pages.addWidget(
-                    MaterialDatabasePage()
-                )
-            elif index == 5:
-                self.pages.addWidget(
-                    CFDAnalyzerPage()
-                )
-            elif index == 6:
-                self.pages.addWidget(ReportGeneratorPage())
-            elif index == 7:
-                self.pages.addWidget(AboutPage())
+                self.pages.addWidget(self.create_dashboard())
             else:
-                self.pages.addWidget(
-                    self.create_placeholder(name)
-                )
+                self.pages.addWidget(QWidget())
 
         side_layout.addStretch()
         appearance_label = QLabel("APPEARANCE")
@@ -212,7 +175,7 @@ class ThermoForge(QMainWindow):
             "font-size: 11px; color: #64748B;"
         )
 
-        developer = QLabel("Developed by Arnab Pramanik")
+        developer = QLabel("Developed by\nArnab Pramanik & Alipsa Basu")
         developer.setStyleSheet(
             "font-size: 11px; color: #94A3B8;"
         )
@@ -223,7 +186,7 @@ class ThermoForge(QMainWindow):
         layout.addWidget(sidebar)
         layout.addWidget(self.pages, 1)
 
-        panelize(self)
+        panelize_lazy(self)
         self.switch_page(0)
         self.theme_manager = ThemeManager(self)
 
@@ -250,6 +213,8 @@ class ThermoForge(QMainWindow):
         )
 
     def switch_page(self, index):
+        if not ensure_page(self, index):
+            return
         self.pages.setCurrentIndex(index)
 
         for i, button in enumerate(self.buttons):
@@ -388,8 +353,25 @@ class ThermoForge(QMainWindow):
 
 
 if __name__ == "__main__":
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+            "ArnabPramanik.ThermoForge.EngineeringAnalysisStudio"
+        )
+
     app = QApplication(sys.argv)
+    app.setApplicationName("ThermoForge")
+    app.setApplicationDisplayName("ThermoForge")
+    app.setOrganizationName("Arnab Pramanik")
+    icon_path = Path(__file__).resolve().parent / "assets" / "ThermoForge.ico"
+    icon = QIcon(str(icon_path))
+    if icon.isNull():
+        icon = app_icon()
+    app.setWindowIcon(icon)
+
     window = ThermoForge()
+    window.setWindowIcon(icon)
+    window.setWindowTitle("Engineering Analysis Studio")
     window.show()
     sys.exit(app.exec())
 

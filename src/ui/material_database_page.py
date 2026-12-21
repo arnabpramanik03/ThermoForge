@@ -634,6 +634,13 @@ class MaterialDatabasePage(QWidget):
         self.export_excel_button.setToolTip(self.export_scope.text())
         self.export_csv_button.setToolTip(self.export_scope.text())
         self.draw_graph(selected if selected_mode else self.filtered_materials)
+        if selected and selected_mode:
+            try:
+                from src.ui.scientific_bridge import on_material_completed
+                on_material_completed(self)
+            except Exception as exc:
+                w=self.window()
+                if hasattr(w,'statusBar'):w.statusBar().showMessage('Automatic material reporting failed: '+str(exc),12000)
 
     # ==========================================
     # Material comparison graph
