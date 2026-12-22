@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="assets/logo.png" alt="ThermoForge Logo" width="140">
 </p>
@@ -45,6 +44,7 @@ The application is designed for engineering students, academic researchers, and 
 - [Installation](#installation)
 - [Development Roadmap](#development-roadmap)
 - [Release Status](#release-status)
+  - [Distribution Package Verification](#distribution-package-verification)
 - [Development Team](#development-team)
 - [Engineering Disclaimer](#engineering-disclaimer)
 - [License](#license)
@@ -53,20 +53,15 @@ The application is designed for engineering students, academic researchers, and 
 
 ## Key Features
 
-- Integrated thermal engineering analysis workspace
-- Optimized startup with on-demand module loading
-- Automated scientific report generation across supported modules
-- Publication-quality report graphs
-- Reliable document exports with destination validation and retry support
-- Modern graphical interface with adaptive light and dark themes
-- Analytical engineering calculations
-- Interactive scientific graphs and numerical visualization
-- Engineering material property management
-- CFD data post-processing and comparative analysis
-- Automated technical report generation
-- PDF, Word, Excel, and CSV export capabilities
-- Responsive layouts and collapsible navigation
-- Local SQLite-based data storage
+- Integrated offline workspace for thermal engineering and numerical analysis
+- Analytical heat transfer, heat sink and dimensionless number calculations
+- Local SQLite material database with custom records and property comparisons
+- CFD data post-processing, statistical analysis and interactive scientific visualization
+- Automated technical reporting across supported engineering modules
+- Publication-quality graphs and PDF, Word, Excel and CSV export capabilities
+- Export destination validation and retry support
+- Optimized startup with on-demand module initialization
+- Responsive layouts, collapsible navigation and adaptive light and dark themes
 - Offline operation without external API dependencies
 
 ## Engineering Modules
@@ -157,7 +152,6 @@ ThermoForge uses on-demand module initialization to reduce startup overhead whil
 Startup measurements represent controlled offscreen Python source tests on the development computer. Packaged executable startup performance has not been independently benchmarked.
 
 Standalone and extracted portable application testing was completed on the development computer. Independent clean-machine validation remains pending.
-
 
 ## Technology Stack
 
@@ -251,8 +245,14 @@ Standalone and extracted portable application testing was completed on the devel
 
 ## Project Structure
 
+Selected repository layout:
+
 ```text
 ThermoForge/
+│
+├── .github/
+│   └── workflows/
+├── RuntimeLicenses/
 │
 ├── assets/
 │   ├── screenshots/
@@ -273,7 +273,10 @@ ThermoForge/
 │
 ├── main.py
 ├── requirements.txt
+├── requirements-build.txt
+├── requirements-lock.txt
 ├── ThermoForge.spec
+├── ThermoForge_Final.spec
 ├── ThermoForge_Installer.iss
 ├── version_info.txt
 ├── README.md
@@ -284,6 +287,8 @@ ThermoForge/
 
 | Directory | Description |
 | :--- | :--- |
+| `.github/workflows/` | Build automation configuration |
+| `RuntimeLicenses/` | Collected third-party license materials (distribution review ongoing) |
 | `assets/` | Application branding and screenshots |
 | `data/` | Material database, sample datasets, and report template |
 | `src/cfd/` | CFD data processing and analytical backend |
@@ -297,7 +302,7 @@ ThermoForge/
 ### Prerequisites
 
 - Windows operating system
-- Compatible Python 3 installation
+- Python 3.14.11 (tested development and packaging environment; other versions have not been independently verified)
 - Git
 - Internet connection for initial dependency installation
 
@@ -339,9 +344,9 @@ These commands use the virtual environment directly without requiring PowerShell
 
 ### Portable Windows Build
 
-A standalone Windows x64 portable build has been generated from source commit `4713fcc` and tested on the development computer.
+A standalone Windows x64 portable build generated from source commit `4713fcc` has been tested on the development computer. A subsequent internal portable package has passed archive integrity and payload hash verification.
 
-For authorized private testing:
+For authorized private testing, subject to applicable third-party distribution requirements:
 
 1. Extract the complete portable ZIP archive.
 2. Open the extracted ThermoForge folder.
@@ -353,7 +358,6 @@ A separate Python installation is not required for the packaged application.
 Keep Windows security enabled. If application control prevents execution, do not bypass the security restriction.
 
 Public distribution remains pending third-party licensing clarification and additional release validation.
-
 
 ## Development Roadmap
 
@@ -382,77 +386,64 @@ Public distribution remains pending third-party licensing clarification and addi
 - [x] MSIX test package compilation and integrity verification
 - [x] Development team integration
 
-### In Progress and Planned
-
-- [ ] Clean-environment installation validation
-- [ ] Expanded automated testing
-- [ ] Material property source verification
-- [ ] Independent clean-machine executable testing
 - [x] Microsoft security review of audited executable
-- [ ] Code signing evaluation
-- [ ] Third-party distribution licensing review
-- [ ] Verified Windows installer distribution
-- [ ] Microsoft Store distribution evaluation
-- [ ] Stable v1.0.0 release
+- [x] Third-party license collection and inventory
+- [x] Initial technical Qt library replacement tests
+- [x] Proprietary Freeware License documentation
+
+### Release Validation
+
+- [ ] Independent clean-environment installation and runtime validation
+- [ ] Final third-party attribution, corresponding source and distribution compliance
+- [ ] Code signing and Windows application-control compatibility evaluation
+- [ ] Verified Windows installer and portable distribution
+- [ ] Microsoft Store distribution evaluation, including LGPL replacement rights
+
+### Future Enhancements
+
+- [ ] Expanded automated testing
+- [ ] Extended material property source verification
+- [ ] Stable v1.0.0 release after release validation
 - [ ] Expanded engineering analysis capabilities
 
 ## Release Status
 
 | Parameter | Status |
 | :--- | :--- |
-| Current Version | v1.0.0 RC2 |
-| Latest Tested Build | 4713fcc |
+| Current Application Version | v1.0.0 RC2 |
+| Latest Tested Application Build | `4713fcc` |
 | Development Stage | Release Candidate |
 | Target Platform | Windows x64 |
-| Source Development | Core upgrade cycle completed |
-| Executable Packaging | Standalone build completed |
-| Portable ZIP | Integrity verified |
-| Local Runtime Testing | Passed |
-| Smart App Control | Reviewed executable launched locally; unsigned test installer subsequently blocked |
-| Microsoft Final Determination | Not malware - Review completed |
+| Core Application Development | Completed |
+| Backend Regression Testing | 28/28 passed |
+| GUI Integration and Local Runtime Testing | Passed on development computer |
+| Standalone Executable | Built and locally tested |
+| Microsoft Security Review | Not malware — review completed for audited executable |
+| Third-Party License Documentation | Collected and drafted; final review pending |
 | Independent Clean-Machine Testing | Pending |
-| Third-Party Licensing Review | Pending |
-| Verified Public Distribution | Pending |
+| Public Binary Distribution | Pending compliance and release validation |
 | Microsoft Store Availability | Not yet published |
-| License | Proprietary Freeware |
-
-The latest ThermoForge release candidate has passed backend regression testing, Windows GUI integration testing, standalone executable launch testing, and same-computer portable application launch testing.
-
-On December 22, 2026, Microsoft Security Intelligence completed its review of the updated ThermoForge executable built from commit 4713fcc. The final determination was Not malware, and Microsoft confirmed remediation of incorrect Smart App Control blocking. Local execution with Smart App Control enabled was successfully verified.
-
-These results do not constitute Microsoft certification or universal Windows compatibility.
-
-Public standalone distribution remains pending third-party licensing clarification and independent clean-machine validation.
-
-Release history and development updates are documented in the [CHANGELOG](CHANGELOG.md).
-
-**Release page:** [ThermoForge v1.0.0 RC2](https://github.com/arnabpramanik03/ThermoForge/releases/tag/v1.0.0-rc2)
-
-Repository access is currently restricted to authorized collaborators.
-
----
-
-
+| Software License | Proprietary Freeware |
 
 ### Distribution Package Verification
 
-| Distribution format | Verification result |
+| Distribution Format | Verification Result |
 | :--- | :--- |
-| Windows x64 Setup.exe | Compilation passed; installation blocked by application control |
+| Windows x64 Setup.exe | Compilation passed; unsigned installer execution blocked by Windows application control |
 | Windows x64 Portable ZIP | 1,421 files verified; zero hash mismatches |
-| Windows x64 MSIX | Version 1.0.4.0; 1,408 payload files verified; zero hash mismatches |
+| Windows x64 MSIX | Package version 1.0.4.0; 1,408 payload files verified; zero hash mismatches |
 
-All three packages remain internal test candidates.
+All three packages are internal test candidates. The installer and MSIX are unsigned; installation and uninstallation have not been validated. MSIX package integrity verification does not establish runtime compatibility or Microsoft Store certification.
 
-The installer and MSIX packages are unsigned.
-Independent installation validation remains pending.
+On December 22, 2026, Microsoft Security Intelligence completed its review of the audited executable from commit `4713fcc`, with a determination of **Not malware**. Local execution with Smart App Control enabled was verified following remediation. The subsequent unsigned test installer was blocked by application control. These results do not establish universal Windows compatibility or Microsoft certification.
 
-Third-party license collection and technical Qt library
-replacement testing have been performed. Final corresponding
-source, attribution, and distribution compliance remain
-under review.
+Initial Qt library replacement tests verified five of six selected replacement libraries loaded in the packaged application; all six were verified in an isolated Python runtime. This is limited technical evidence, not final LGPL compliance clearance. Corresponding source, copyright attribution, remaining replacement rights and MSIX-specific obligations remain under review. Updated compliance materials must be incorporated into any eventual public distribution.
 
-ThermoForge is not currently available through Microsoft Store.
+Release history and development updates are documented in the [CHANGELOG](CHANGELOG.md).
+
+**Release page (authorized collaborators):** [ThermoForge v1.0.0 RC2](https://github.com/arnabpramanik03/ThermoForge/releases/tag/v1.0.0-rc2)
+
+Repository access is currently restricted to authorized collaborators. Public downloads are not yet available.
 
 ---
 
@@ -501,7 +492,7 @@ The software should not be used as the sole basis for safety-critical or industr
 
 ## License
 
-**Copyright (c) 2026 Arnab Pramanik. All Rights Reserved.**
+**Copyright © 2026 Arnab Pramanik. All Rights Reserved.**
 
 ThermoForge Engineering Analysis Studio is proprietary freeware.
 
@@ -523,8 +514,7 @@ modifications.
 
 For complete terms, refer to the [LICENSE](LICENSE) file.
 
-Third-party components remain governed by their respective
-licenses.
+Third-party components remain governed by their respective licenses. Applicable rights to obtain corresponding source and other required materials are preserved. Collected license materials are available in [RuntimeLicenses](RuntimeLicenses/); this collection is not a declaration of completed distribution compliance.
 
 Public binary distribution remains pending final compliance
 review and independent installation validation.
