@@ -386,7 +386,8 @@ Public distribution remains pending third-party licensing clarification and addi
 - [ ] Expanded automated testing
 - [ ] Material property source verification
 - [ ] Independent clean-machine executable testing
-- [ ] Final Microsoft security review and signing evaluation
+- [x] Microsoft security review and Smart App Control remediation
+- [ ] Code signing evaluation
 - [ ] Third-party distribution licensing review
 - [ ] Verified Windows installer distribution
 - [ ] Microsoft Store distribution evaluation
@@ -405,8 +406,8 @@ Public distribution remains pending third-party licensing clarification and addi
 | Executable Packaging | Standalone build completed |
 | Portable ZIP | Integrity verified |
 | Local Runtime Testing | Passed |
-| Smart App Control | Enabled during successful local launch |
-| Microsoft Final Determination | Pending |
+| Smart App Control | Incorrect blocking remediated; local launch verified with SAC enabled |
+| Microsoft Final Determination | Not malware - Review completed |
 | Independent Clean-Machine Testing | Pending |
 | Third-Party Licensing Review | Pending |
 | Verified Public Distribution | Pending |
@@ -415,7 +416,7 @@ Public distribution remains pending third-party licensing clarification and addi
 
 The latest ThermoForge release candidate has passed backend regression testing, Windows GUI integration testing, standalone executable launch testing, and same-computer portable application launch testing.
 
-Microsoft previously remediated incorrect Smart App Control blocking of an earlier executable. The updated executable also launches successfully on the development computer with Smart App Control enabled. Its official final security determination remains pending.
+On December 22, 2026, Microsoft Security Intelligence completed its review of the updated ThermoForge executable built from commit 4713fcc. The final determination was Not malware, and Microsoft confirmed remediation of incorrect Smart App Control blocking. Local execution with Smart App Control enabled was successfully verified.
 
 These results do not constitute Microsoft certification or universal Windows compatibility.
 

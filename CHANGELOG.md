@@ -46,13 +46,17 @@ All notable changes to ThermoForge Engineering Analysis Studio will be documente
 - Portable ZIP integrity verified.
 - Extracted portable application launch verified.
 - Successful local execution with Smart App Control enabled.
+- Microsoft Security Intelligence review completed on December 22, 2026.
+- Final determination: Not malware.
+- Incorrect Smart App Control blocking officially remediated.
+- Microsoft-reviewed executable backup created and SHA256 verified.
 - Source changes synchronized with the private GitHub repository.
 
 ### Known Limitations
 
 - Startup benchmarks represent controlled offscreen Python source tests, not packaged executable benchmarks.
 - Independent clean-machine compatibility testing remains pending.
-- Microsoft final security determination for the updated executable remains pending.
+- Microsoft remediation applies to the submitted executable and does not constitute code signing, Store certification, or approval of future builds.
 - Third-party distribution licensing clarification remains pending.
 - Material reference properties require independent verification.
 
