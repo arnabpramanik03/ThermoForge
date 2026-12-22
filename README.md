@@ -38,6 +38,7 @@ The application is designed for engineering students, academic researchers, and 
 - [Material Database](#material-database)
 - [CFD Data Analyzer](#cfd-data-analyzer)
 - [Report Generator](#report-generator)
+- [Performance and Testing](#performance-and-testing)
 - [Technology Stack](#technology-stack)
 - [Application Screenshots](#application-screenshots)
 - [Project Structure](#project-structure)
@@ -53,6 +54,10 @@ The application is designed for engineering students, academic researchers, and 
 ## Key Features
 
 - Integrated thermal engineering analysis workspace
+- Optimized startup with on-demand module loading
+- Automated scientific report generation across supported modules
+- Publication-quality report graphs
+- Reliable document exports with destination validation and retry support
 - Modern graphical interface with adaptive light and dark themes
 - Analytical engineering calculations
 - Interactive scientific graphs and numerical visualization
@@ -116,18 +121,43 @@ ThermoForge is a CFD post-processing and analytical application. It does not rep
 
 ## Report Generator
 
-The Report Generator supports structured engineering documentation and professional technical reporting.
+The scientific report engine transforms completed engineering analyses into structured technical documentation within an integrated offline workspace.
 
 ### Capabilities
 
-- Engineering report templates
-- Automatic report population from supported analysis modules
-- Editable report content
-- Scientific equations and numerical tables
-- Graph and image attachments
-- Professional cover pages
-- PDF document generation
-- Editable Microsoft Word document export
+- Automatic collection of completed engineering analyses
+- Combined reports across supported engineering modules
+- Result-dependent scientific summaries and conclusions
+- Numbered equations, tables, figures, and captions
+- Material property provenance and reference information
+- Publication-quality graphs with white report backgrounds
+- Editable report content and manual draft protection
+- Author, department, and institution information
+- Professional PDF and editable Microsoft Word export
+- Export destination validation and alternative location selection
+- Persistent last successful export directory
+- Atomic document saving to protect existing reports
+
+## Performance and Testing
+
+ThermoForge uses on-demand module initialization to reduce startup overhead while preserving existing engineering functionality.
+
+| Verification | Result |
+| :--- | :--- |
+| Previous median startup time | 3017.2 ms |
+| Optimized median startup time | 361.6 ms |
+| Startup time reduction | 88.02% |
+| Startup speed improvement | 8.34x |
+| Backend regression tests | 28/28 passed |
+| Windows GUI integration | Passed |
+| Standalone executable launch | Passed |
+| Portable ZIP integrity | Passed |
+| Extracted portable application launch | Passed |
+
+Startup measurements represent controlled offscreen Python source tests on the development computer. Packaged executable startup performance has not been independently benchmarked.
+
+Standalone and extracted portable application testing was completed on the development computer. Independent clean-machine validation remains pending.
+
 
 ## Technology Stack
 
@@ -307,6 +337,24 @@ These commands use the virtual environment directly without requiring PowerShell
 
 > The source installation workflow is intended for authorized development and testing. Dependency compatibility and clean-environment installation are subject to ongoing release validation.
 
+### Portable Windows Build
+
+A standalone Windows x64 portable build has been generated from source commit `4713fcc` and tested on the development computer.
+
+For authorized private testing:
+
+1. Extract the complete portable ZIP archive.
+2. Open the extracted ThermoForge folder.
+3. Keep ThermoForge.exe and the _internal directory together.
+4. Launch ThermoForge.exe.
+
+A separate Python installation is not required for the packaged application.
+
+Keep Windows security enabled. If application control prevents execution, do not bypass the security restriction.
+
+Public distribution remains pending third-party licensing clarification and additional release validation.
+
+
 ## Development Roadmap
 
 ### Implemented
@@ -322,7 +370,13 @@ These commands use the virtual environment directly without requiring PowerShell
 - [x] PDF and Word document export
 - [x] Responsive application layouts
 - [x] Adaptive light and dark themes
-- [x] Initial Windows executable build
+- [x] Optimized startup and lazy module loading
+- [x] Scientific report engine and publication-quality graphs
+- [x] Export reliability improvements
+- [x] Backend and GUI regression testing
+- [x] Standalone Windows executable build
+- [x] Portable ZIP integrity verification
+- [x] Same-computer portable launch testing
 - [x] Windows installer configuration
 - [x] Development team integration
 
@@ -331,8 +385,8 @@ These commands use the virtual environment directly without requiring PowerShell
 - [ ] Clean-environment installation validation
 - [ ] Expanded automated testing
 - [ ] Material property source verification
-- [ ] Standalone executable compatibility testing
-- [ ] Windows security and signing resolution
+- [ ] Independent clean-machine executable testing
+- [ ] Final Microsoft security review and signing evaluation
 - [ ] Third-party distribution licensing review
 - [ ] Verified Windows installer distribution
 - [ ] Microsoft Store distribution evaluation
@@ -344,20 +398,28 @@ These commands use the virtual environment directly without requiring PowerShell
 | Parameter | Status |
 | :--- | :--- |
 | Current Version | v1.0.0 RC2 |
+| Latest Tested Build | 4713fcc |
 | Development Stage | Release Candidate |
-| Target Platform | Windows |
-| Source Development | Active |
-| Executable Packaging | Initial build completed |
-| Windows Security Compatibility | Under investigation |
+| Target Platform | Windows x64 |
+| Source Development | Core upgrade cycle completed |
+| Executable Packaging | Standalone build completed |
+| Portable ZIP | Integrity verified |
+| Local Runtime Testing | Passed |
+| Smart App Control | Enabled during successful local launch |
+| Microsoft Final Determination | Pending |
+| Independent Clean-Machine Testing | Pending |
+| Third-Party Licensing Review | Pending |
 | Verified Public Distribution | Pending |
 | Microsoft Store Availability | Not yet published |
 | License | Proprietary |
 
-ThermoForge is currently under active development.
+The latest ThermoForge release candidate has passed backend regression testing, Windows GUI integration testing, standalone executable launch testing, and same-computer portable application launch testing.
 
-Windows executable builds have been generated and submitted to Microsoft Security Intelligence for review. Python runtime operation has been tested successfully. Standalone executable compatibility with Windows Smart App Control remains under investigation.
+Microsoft previously remediated incorrect Smart App Control blocking of an earlier executable. The updated executable also launches successfully on the development computer with Smart App Control enabled. Its official final security determination remains pending.
 
-A verified public standalone release is not yet available.
+These results do not constitute Microsoft certification or universal Windows compatibility.
+
+Public standalone distribution remains pending third-party licensing clarification and independent clean-machine validation.
 
 Release history and development updates are documented in the [CHANGELOG](CHANGELOG.md).
 
@@ -366,6 +428,7 @@ Release history and development updates are documented in the [CHANGELOG](CHANGE
 Repository access is currently restricted to authorized collaborators.
 
 ---
+
 
 ## Development Team
 
