@@ -20,15 +20,25 @@
   <img src="https://img.shields.io/badge/License-Proprietary%20Freeware-lightgrey" alt="License">
 </p>
 
+<p align="center">
+  <a href="https://github.com/arnabpramanik03/ThermoForge/releases/tag/v1.0.0-rc2"><b>View Release</b></a>
+  &nbsp; | &nbsp;
+  <a href="#application-screenshots"><b>Application Screenshots</b></a>
+  &nbsp; | &nbsp;
+  <a href="#development-team"><b>Development Team</b></a>
+</p>
+
 ---
 
 ## Overview
 
-**ThermoForge Engineering Analysis Studio** is an integrated Windows desktop application designed for thermal engineering, numerical analysis, scientific visualization, CFD data post-processing, and engineering documentation.
+**ThermoForge Engineering Analysis Studio** is an integrated offline Windows desktop application designed for thermal engineering, numerical computation, scientific visualization, CFD data post-processing, material property analysis, and automated engineering documentation.
 
-ThermoForge combines analytical engineering calculations, material property management, numerical data analysis, and automated technical reporting within a unified offline workspace.
+ThermoForge brings analytical calculations, engineering datasets, scientific graphs, and technical reporting into a unified desktop workspace.
 
-The application is designed for engineering students, academic researchers, and engineering professionals working with thermal systems, numerical simulations, and scientific data.
+The application is designed to support engineering students, academic researchers, and engineering professionals working with thermal systems, numerical simulations, and scientific data.
+
+The project combines mechanical engineering principles with scientific computing and desktop software development.
 
 ## Table of Contents
 
@@ -41,10 +51,9 @@ The application is designed for engineering students, academic researchers, and 
 - [Technology Stack](#technology-stack)
 - [Application Screenshots](#application-screenshots)
 - [Project Structure](#project-structure)
-- [Installation](#installation)
-- [Development Roadmap](#development-roadmap)
+- [Installation and Usage](#installation-and-usage)
 - [Release Status](#release-status)
-  - [Distribution Package Verification](#distribution-package-verification)
+- [Development Roadmap](#development-roadmap)
 - [Development Team](#development-team)
 - [Engineering Disclaimer](#engineering-disclaimer)
 - [License](#license)
@@ -53,16 +62,20 @@ The application is designed for engineering students, academic researchers, and 
 
 ## Key Features
 
-- Integrated offline workspace for thermal engineering and numerical analysis
-- Analytical heat transfer, heat sink and dimensionless number calculations
-- Local SQLite material database with custom records and property comparisons
-- CFD data post-processing, statistical analysis and interactive scientific visualization
-- Automated technical reporting across supported engineering modules
-- Publication-quality graphs and PDF, Word, Excel and CSV export capabilities
-- Export destination validation and retry support
-- Optimized startup with on-demand module initialization
-- Responsive layouts, collapsible navigation and adaptive light and dark themes
-- Offline operation without external API dependencies
+- Integrated offline engineering analysis workspace.
+- Analytical heat transfer and heat sink calculations.
+- Engineering dimensionless number calculations.
+- Reference database containing 150 material records.
+- Custom material management and property comparison.
+- CFD data post-processing and numerical analysis.
+- Interactive scientific graphs and visualization.
+- Automated multi-module scientific reporting.
+- Professional PDF and editable Word report generation.
+- Excel, CSV, and high-resolution graph export.
+- Optimized startup and lazy module initialization.
+- Responsive layouts and collapsible navigation.
+- Adaptive light and dark themes.
+- Offline operation without external API dependencies.
 
 ## Engineering Modules
 
@@ -70,30 +83,31 @@ The application is designed for engineering students, academic researchers, and 
 | :--- | :--- |
 | **Dashboard** | Centralized engineering workspace and module navigation |
 | **Heat Transfer** | Conduction, convection, and radiation calculations |
-| **Heat Sink Analysis** | Heat sink geometry and thermal performance calculations |
-| **Dimensionless Numbers** | Calculation of engineering dimensionless parameters |
-| **Material Database** | Material properties, scientific comparison, and custom records |
+| **Heat Sink Analysis** | Heat sink geometry and thermal performance evaluation |
+| **Dimensionless Numbers** | Engineering dimensionless parameter calculations |
+| **Material Database** | Material properties, comparison, and custom record management |
 | **CFD Data Analyzer** | Numerical data analysis, validation, and scientific visualization |
-| **Report Generator** | Automated engineering documentation and technical reporting |
+| **Report Generator** | Automated engineering documentation and scientific reporting |
 | **About** | Application information and development team credits |
 
 ## Material Database
 
-ThermoForge includes 150 reference material records covering different engineering material categories.
+ThermoForge includes a reference database containing **150 engineering material records** across different material categories.
 
 ### Capabilities
 
-- Material search and category filtering
-- Single-click material details
-- Improved material selection highlighting
-- Thermal and physical property comparison
-- Custom material creation, editing, and deletion
-- SQLite-based local data management
-- Scientific graph visualization
-- Linear and logarithmic graph scales
-- Excel and CSV export
+- Material search and category filtering.
+- Single-click material details.
+- Material selection highlighting.
+- Thermal and physical property comparison.
+- Custom material creation, editing, and deletion.
+- SQLite-based local database management.
+- Scientific property visualization.
+- Linear and logarithmic graph scales.
+- Excel and CSV export.
+- Available material property references and provenance.
 
-Reference material properties are intended for preliminary engineering analysis and must be independently verified before practical design applications.
+Reference material properties must be independently verified before practical engineering design applications.
 
 ## CFD Data Analyzer
 
@@ -101,18 +115,19 @@ The CFD Data Analyzer provides an integrated environment for processing numerica
 
 ### Capabilities
 
-- CSV, TXT, and Excel data import
-- Statistical data analysis
-- Residual convergence visualization
-- Mesh independence and sensitivity studies
-- Benchmark validation
-- Multi-case comparison
-- Thermal and flow calculations
-- Graph customization
-- Analysis session management
-- High-resolution graph export
+- CSV, TXT, and Excel data import.
+- Statistical data analysis.
+- Residual convergence visualization.
+- Mesh independence and sensitivity studies.
+- Benchmark validation.
+- Multi-case comparison.
+- Thermal and flow calculations.
+- Interactive scientific visualization.
+- Graph customization.
+- Analysis session management.
+- High-resolution graph export.
 
-ThermoForge is a CFD post-processing and analytical application. It does not replace a dedicated CFD solver.
+ThermoForge is a CFD data post-processing and analytical application, not a replacement for a dedicated CFD solver.
 
 ## Report Generator
 
@@ -120,55 +135,63 @@ The scientific report engine transforms completed engineering analyses into stru
 
 ### Capabilities
 
-- Automatic collection of completed engineering analyses
-- Combined reports across supported engineering modules
-- Result-dependent scientific summaries and conclusions
-- Numbered equations, tables, figures, and captions
-- Material property provenance and reference information
-- Publication-quality graphs with white report backgrounds
-- Editable report content and manual draft protection
-- Author, department, and institution information
-- Professional PDF and editable Microsoft Word export
-- Export destination validation and alternative location selection
-- Persistent last successful export directory
-- Atomic document saving to protect existing reports
+- Automatic collection of completed engineering analyses.
+- Combined reports across supported engineering modules.
+- Result-dependent scientific summaries and conclusions.
+- Numbered equations, tables, figures, and captions.
+- Material property provenance and reference information.
+- Publication-quality graphs with white report backgrounds.
+- Editable report content and manual draft protection.
+- Author, department, and institution information.
+- Professional PDF export.
+- Editable Microsoft Word export.
+- Export destination validation and retry support.
+- Persistent last successful export directory.
+- Atomic document saving to protect existing reports.
 
 ## Performance and Testing
 
-ThermoForge uses on-demand module initialization to reduce startup overhead while preserving existing engineering functionality.
+ThermoForge implements on-demand module initialization and optimized application loading to reduce startup overhead while preserving engineering functionality.
+
+### Startup Optimization
+
+| Performance Parameter | Result |
+| :--- | ---: |
+| Previous median startup time | 3,017.2 ms |
+| Optimized median startup time | 361.6 ms |
+| Startup time reduction | 88.02% |
+| Startup speed improvement | 8.34× |
+
+### Application Verification
 
 | Verification | Result |
 | :--- | :--- |
-| Previous median startup time | 3017.2 ms |
-| Optimized median startup time | 361.6 ms |
-| Startup time reduction | 88.02% |
-| Startup speed improvement | 8.34x |
 | Backend regression tests | 28/28 passed |
 | Windows GUI integration | Passed |
-| Standalone executable launch | Passed |
+| Standalone executable build | Completed |
+| Local executable launch | Passed |
 | Portable ZIP integrity | Passed |
 | Extracted portable application launch | Passed |
 
-Startup measurements represent controlled offscreen Python source tests on the development computer. Packaged executable startup performance has not been independently benchmarked.
+Startup measurements represent controlled offscreen Python source tests conducted on the development computer. They are not standalone executable performance benchmarks.
 
-Standalone and extracted portable application testing was completed on the development computer. Independent clean-machine validation remains pending.
+Packaged application testing was conducted on the development computer. Independent clean-machine compatibility testing remains pending.
 
 ## Technology Stack
 
 | Technology | Purpose |
 | :--- | :--- |
 | Python | Core application development |
-| PySide6 | Desktop graphical user interface |
+| PySide6 / Qt | Desktop graphical user interface |
 | NumPy | Numerical computation |
 | SciPy | Scientific computing |
 | Pandas | Engineering data processing |
 | Matplotlib | Scientific plotting and visualization |
 | SQLite | Local material database |
 | OpenPyXL | Excel document export |
-| ReportLab | PDF document generation |
-| Python-docx | Microsoft Word document generation |
+| ReportLab | PDF report generation |
+| Python-docx | Editable Word document generation |
 | PyInstaller | Windows executable packaging |
-| Inno Setup | Windows installer configuration |
 | Git & GitHub | Version control and project collaboration |
 
 ---
@@ -235,7 +258,7 @@ Standalone and extracted portable application testing was completed on the devel
 
 ![Benchmark Validation](assets/screenshots/cfd-validation.png)
 
-> CFD screenshots demonstrate application functionality using synthetic demonstration datasets. They should not be interpreted as independently validated research results.
+> CFD screenshots demonstrate application functionality using synthetic demonstration datasets. They do not represent independently validated research results.
 
 ### 7. About ThermoForge
 
@@ -253,7 +276,6 @@ ThermoForge/
 ├── .github/
 │   └── workflows/
 ├── RuntimeLicenses/
-│
 ├── assets/
 │   ├── screenshots/
 │   ├── logo.png
@@ -277,7 +299,6 @@ ThermoForge/
 ├── requirements-lock.txt
 ├── ThermoForge.spec
 ├── ThermoForge_Final.spec
-├── ThermoForge_Installer.iss
 ├── version_info.txt
 ├── README.md
 ├── CHANGELOG.md
@@ -287,163 +308,128 @@ ThermoForge/
 
 | Directory | Description |
 | :--- | :--- |
-| `.github/workflows/` | Build automation configuration |
-| `RuntimeLicenses/` | Collected third-party license materials (distribution review ongoing) |
-| `assets/` | Application branding and screenshots |
-| `data/` | Material database, sample datasets, and report template |
+| `assets/` | Branding, icons, and application screenshots |
+| `data/` | Material database, sample datasets, and report templates |
 | `src/cfd/` | CFD data processing and analytical backend |
-| `src/materials/` | Material database management and export utilities |
-| `src/thermal/` | Thermal engineering calculation modules |
-| `src/ui/` | Application interface and report generation components |
-| `src/visualization/` | Scientific visualization and graph export utilities |
+| `src/materials/` | Material database management |
+| `src/thermal/` | Thermal engineering calculations |
+| `src/ui/` | Desktop interface and report generation |
+| `src/visualization/` | Scientific plotting and graph export |
+| `RuntimeLicenses/` | Collected third-party license materials |
 
-## Installation
+## Installation and Usage
+
+### Running from Source
+
+The ThermoForge repository is publicly accessible for project demonstration, professional evaluation, and informational purposes.
+
+The following instructions describe the source execution workflow for authorized development and evaluation, subject to the project license.
 
 ### Prerequisites
 
-- Windows operating system
-- Python 3.14.11 (tested development and packaging environment; other versions have not been independently verified)
-- Git
-- Internet connection for initial dependency installation
+- Windows operating system.
+- Python 3.14.11 (tested development environment).
+- Git.
+- Internet connection for initial dependency installation.
 
-Visual Studio Code is recommended for development but is not required to execute the Python application.
-
-### 1. Clone the Repository
-
-Authorized collaborators can clone the repository using:
+### Step 1 — Clone the Repository
 
 ```powershell
 git clone https://github.com/arnabpramanik03/ThermoForge.git
 cd ThermoForge
 ```
 
-Repository access and GitHub authentication may be required.
-
-### 2. Create a Virtual Environment
+### Step 2 — Create a Virtual Environment
 
 ```powershell
 python -m venv .venv
 ```
 
-### 3. Install Dependencies
+### Step 3 — Install Dependencies
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 4. Launch ThermoForge
+### Step 4 — Launch ThermoForge
 
 ```powershell
 .\.venv\Scripts\python.exe main.py
 ```
 
-These commands use the virtual environment directly without requiring PowerShell activation.
+Visual Studio Code is optional and is not required to run the application.
 
-> The source installation workflow is intended for authorized development and testing. Dependency compatibility and clean-environment installation are subject to ongoing release validation.
+### Windows Portable Application
 
-### Portable Windows Build
+A standalone Windows x64 portable application has been developed and successfully tested locally.
 
-A standalone Windows x64 portable build generated from source commit `4713fcc` has been tested on the development computer. A subsequent internal portable package has passed archive integrity and payload hash verification.
+Once the portable package becomes publicly available, users will be able to:
 
-For authorized private testing, subject to applicable third-party distribution requirements:
-
-1. Extract the complete portable ZIP archive.
-2. Open the extracted ThermoForge folder.
-3. Keep ThermoForge.exe and the _internal directory together.
-4. Launch ThermoForge.exe.
+1. Download the portable ZIP archive from GitHub Releases.
+2. Extract the complete archive.
+3. Keep `ThermoForge.exe` and the `_internal` directory together.
+4. Launch `ThermoForge.exe`.
 
 A separate Python installation is not required for the packaged application.
 
-Keep Windows security enabled. If application control prevents execution, do not bypass the security restriction.
+**Public Windows binary downloads are not yet available.**
 
-Public distribution remains pending third-party licensing clarification and additional release validation.
-
-## Development Roadmap
-
-### Implemented
-
-- [x] Core engineering analysis modules
-- [x] Heat transfer and heat sink calculations
-- [x] Dimensionless number calculations
-- [x] Engineering material database
-- [x] Custom material management
-- [x] CFD data post-processing
-- [x] Scientific graph visualization and export
-- [x] Automated engineering report generation
-- [x] PDF and Word document export
-- [x] Responsive application layouts
-- [x] Adaptive light and dark themes
-- [x] Optimized startup and lazy module loading
-- [x] Scientific report engine and publication-quality graphs
-- [x] Export reliability improvements
-- [x] Backend and GUI regression testing
-- [x] Standalone Windows executable build
-- [x] Portable ZIP integrity verification
-- [x] Same-computer portable launch testing
-- [x] Windows installer configuration
-- [x] Windows test installer compilation
-- [x] MSIX test package compilation and integrity verification
-- [x] Development team integration
-
-- [x] Microsoft security review of audited executable
-- [x] Third-party license collection and inventory
-- [x] Initial technical Qt library replacement tests
-- [x] Proprietary Freeware License documentation
-
-### Release Validation
-
-- [ ] Independent clean-environment installation and runtime validation
-- [ ] Final third-party attribution, corresponding source and distribution compliance
-- [ ] Code signing and Windows application-control compatibility evaluation
-- [ ] Verified Windows installer and portable distribution
-- [ ] Microsoft Store distribution evaluation, including LGPL replacement rights
-
-### Future Enhancements
-
-- [ ] Expanded automated testing
-- [ ] Extended material property source verification
-- [ ] Stable v1.0.0 release after release validation
-- [ ] Expanded engineering analysis capabilities
+Windows compatibility can vary according to system configuration and application-control policies. Keep Windows security protections enabled.
 
 ## Release Status
 
 | Parameter | Status |
 | :--- | :--- |
-| Current Application Version | v1.0.0 RC2 |
-| Latest Tested Application Build | `4713fcc` |
-| Development Stage | Release Candidate |
-| Target Platform | Windows x64 |
-| Core Application Development | Completed |
-| Backend Regression Testing | 28/28 passed |
-| GUI Integration and Local Runtime Testing | Passed on development computer |
-| Standalone Executable | Built and locally tested |
-| Microsoft Security Review | Not malware — review completed for audited executable |
-| Third-Party License Documentation | Collected and drafted; final review pending |
-| Independent Clean-Machine Testing | Pending |
-| Public Binary Distribution | Pending compliance and release validation |
-| Microsoft Store Availability | Not yet published |
-| Software License | Proprietary Freeware |
+| Application version | v1.0.0 RC2 |
+| Development stage | Release Candidate |
+| Platform | Windows x64 |
+| Operating mode | Offline |
+| Engineering modules | 8 |
+| Reference material records | 150 |
+| Backend regression tests | 28/28 passed |
+| Public source repository | Available |
+| Standalone Windows application | Built and locally tested |
+| Public Windows binary distribution | Pending |
+| Software license | Proprietary Freeware |
 
-### Distribution Package Verification
+The existing RC2 release provides access to its tagged source snapshot. The latest locally tested standalone application was built from commit `4713fcc`.
 
-| Distribution Format | Verification Result |
-| :--- | :--- |
-| Windows x64 Setup.exe | Compilation passed; unsigned installer execution blocked by Windows application control |
-| Windows x64 Portable ZIP | 1,421 files verified; zero hash mismatches |
-| Windows x64 MSIX | Package version 1.0.4.0; 1,408 payload files verified; zero hash mismatches |
+Public binary distribution is pending completion of third-party distribution requirements and additional compatibility validation.
 
-All three packages are internal test candidates. The installer and MSIX are unsigned; installation and uninstallation have not been validated. MSIX package integrity verification does not establish runtime compatibility or Microsoft Store certification.
+[View ThermoForge v1.0.0 RC2 on GitHub Releases](https://github.com/arnabpramanik03/ThermoForge/releases/tag/v1.0.0-rc2)
 
-On December 22, 2026, Microsoft Security Intelligence completed its review of the audited executable from commit `4713fcc`, with a determination of **Not malware**. Local execution with Smart App Control enabled was verified following remediation. The subsequent unsigned test installer was blocked by application control. These results do not establish universal Windows compatibility or Microsoft certification.
+Development history is available in the [CHANGELOG](CHANGELOG.md).
 
-Initial Qt library replacement tests verified five of six selected replacement libraries loaded in the packaged application; all six were verified in an isolated Python runtime. This is limited technical evidence, not final LGPL compliance clearance. Corresponding source, copyright attribution, remaining replacement rights and MSIX-specific obligations remain under review. Updated compliance materials must be incorporated into any eventual public distribution.
+## Development Roadmap
 
-Release history and development updates are documented in the [CHANGELOG](CHANGELOG.md).
+### Completed
 
-**Release page (authorized collaborators):** [ThermoForge v1.0.0 RC2](https://github.com/arnabpramanik03/ThermoForge/releases/tag/v1.0.0-rc2)
+- [x] Core engineering analysis modules.
+- [x] Heat transfer and heat sink calculations.
+- [x] Dimensionless number calculations.
+- [x] Reference material database.
+- [x] Custom material management.
+- [x] CFD data post-processing.
+- [x] Scientific visualization and graph export.
+- [x] Automated engineering report generation.
+- [x] PDF and editable Word export.
+- [x] Responsive desktop interface.
+- [x] Adaptive light and dark themes.
+- [x] Startup optimization.
+- [x] Backend regression testing.
+- [x] Standalone Windows application development.
+- [x] Local portable application testing.
+- [x] Public GitHub project repository.
 
-Repository access is currently restricted to authorized collaborators. Public downloads are not yet available.
+### Future Development
+
+- [ ] Public Windows portable distribution.
+- [ ] Additional Windows compatibility testing.
+- [ ] Expanded automated testing.
+- [ ] Extended material property verification.
+- [ ] Additional engineering analysis capabilities.
+- [ ] Stable v1.0.0 release.
 
 ---
 
@@ -470,25 +456,17 @@ Ghani Khan Choudhury Institute of Engineering and Technology (GKCIET), India
 
 ### Project Collaboration
 
-ThermoForge development is managed through GitHub-based version control and authorized project collaboration.
-
-Contributors are encouraged to use dedicated development branches, documented changes, and pull requests for review before integration into the main development branch.
+ThermoForge is developed through GitHub-based version control, engineering research, software development, and authorized project collaboration.
 
 ## Engineering Disclaimer
 
-ThermoForge is intended for educational purposes, academic research, scientific data visualization, and preliminary engineering analysis.
+ThermoForge is intended for engineering education, academic research, scientific visualization, and preliminary engineering analysis.
 
-Users must independently validate:
+Users must independently verify numerical calculations, material properties, engineering assumptions, input parameters, and generated results.
 
-- Numerical calculations and analytical models
-- Material properties and reference data
-- Engineering assumptions
-- Boundary conditions and input parameters
-- Numerical simulation results
+ThermoForge is not a certified engineering design tool, a dedicated CFD solver, or a replacement for professional engineering judgment.
 
-ThermoForge is not a certified engineering design tool or a replacement for professional engineering judgment.
-
-The software should not be used as the sole basis for safety-critical or industrial engineering decisions.
+The application must not be used as the sole basis for safety-critical engineering decisions.
 
 ## License
 
@@ -496,28 +474,17 @@ The software should not be used as the sole basis for safety-critical or industr
 
 ThermoForge Engineering Analysis Studio is proprietary freeware.
 
-Authorized distributions may be used without license fees
-for personal, educational, academic, research, professional,
-and commercial purposes.
+Authorized distributions may be used without license fees for personal, educational, academic, research, professional, and commercial purposes, subject to the applicable license terms.
 
-Ownership of the original application remains with the
-copyright holder.
+Public availability of the source repository does not constitute an open-source license for the proprietary application.
 
-Unauthorized redistribution, resale, rebranding, and
-proprietary source code modification remain restricted,
-subject to applicable law and third-party licensing rights.
+Unauthorized redistribution, resale, rebranding, and proprietary source code modification remain restricted, subject to applicable law and third-party licensing rights.
 
-Nothing in the proprietary license overrides applicable
-LGPL rights, including library modification, replacement,
-relinking, and reverse engineering for debugging such
-modifications.
+Third-party components remain governed by their respective licenses. Applicable LGPL rights, including library modification, replacement, relinking, corresponding source access, and reverse engineering for debugging such modifications, are preserved.
 
-For complete terms, refer to the [LICENSE](LICENSE) file.
+For complete terms, refer to the [LICENSE](LICENSE).
 
-Third-party components remain governed by their respective licenses. Applicable rights to obtain corresponding source and other required materials are preserved. Collected license materials are available in [RuntimeLicenses](RuntimeLicenses/); this collection is not a declaration of completed distribution compliance.
-
-Public binary distribution remains pending final compliance
-review and independent installation validation.
+Collected third-party license materials are available in [RuntimeLicenses](RuntimeLicenses/).
 
 ---
 
