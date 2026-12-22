@@ -26,6 +26,17 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/arnabpramanik03/ThermoForge/releases/download/v1.0.0-rc2/ThermoForge_v1.0.0_RC2_Windows_x64_Portable.zip">
+    <img src="https://img.shields.io/badge/Download%20for%20Windows-x64-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download ThermoForge for Windows x64">
+  </a>
+  <a href="https://github.com/arnabpramanik03/ThermoForge/releases/tag/v1.0.0-rc2">
+    <img src="https://img.shields.io/badge/Release-v1.0.0%20RC2-181717?style=for-the-badge&logo=github" alt="Release notes">
+  </a>
+</p>
+
+<p align="center">Freeware • Portable • No installation or separate Python required</p>
+
+<p align="center">
   <a href="#why-thermoforge"><b>Overview</b></a>
   &nbsp; • &nbsp;
   <a href="#feature-highlights"><b>Features</b></a>
@@ -492,14 +503,21 @@ as a standalone Windows x64 desktop application.
 The packaged application operates offline and does
 not require a separate Python installation.
 
-The GitHub release currently provides tagged source
-archives rather than a downloadable Windows executable.
+**[Download ThermoForge v1.0.0 RC2 for Windows x64](https://github.com/arnabpramanik03/ThermoForge/releases/download/v1.0.0-rc2/ThermoForge_v1.0.0_RC2_Windows_x64_Portable.zip)**
 
-<p align="center">
-  <a href="https://github.com/arnabpramanik03/ThermoForge/releases">
-    <img src="https://img.shields.io/badge/View-GitHub%20Releases-181717?style=for-the-badge&logo=github" alt="GitHub Releases">
-  </a>
-</p>
+1. Download the portable ZIP archive.
+2. Right-click the ZIP and select **Extract All**.
+3. Open the extracted `ThermoForge` folder and launch `ThermoForge.exe`.
+4. Keep the executable and its accompanying files together.
+
+The corrected portable archive was extracted using Windows Explorer
+and launched successfully on the development computer. Compatibility
+on other computers has not been independently verified. If a long-path
+error occurs, extract to a shorter destination folder.
+
+The [release page](https://github.com/arnabpramanik03/ThermoForge/releases/tag/v1.0.0-rc2) also provides SHA-256 checksums,
+third-party source archives, and the recombination kit.
+The executable is unsigned; keep Windows security protections enabled.
 
 ### Running from Source
 
@@ -562,8 +580,6 @@ Keep Windows security protections enabled.
 **Project Collaborator**
 
 [![GitHub](https://img.shields.io/badge/GitHub-alipsabasu25-181717?style=flat-square&logo=github)](https://github.com/alipsabasu25)
-
----
 
 ---
 
