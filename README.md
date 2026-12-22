@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Platform-Windows-0078D6" alt="Platform">
   <img src="https://img.shields.io/badge/Status-Release%20Candidate-orange" alt="Status">
   <img src="https://img.shields.io/badge/Mode-Offline-success" alt="Mode">
-  <img src="https://img.shields.io/badge/License-Proprietary-lightgrey" alt="License">
+  <img src="https://img.shields.io/badge/License-Proprietary%20Freeware-lightgrey" alt="License">
 </p>
 
 ---
@@ -378,6 +378,8 @@ Public distribution remains pending third-party licensing clarification and addi
 - [x] Portable ZIP integrity verification
 - [x] Same-computer portable launch testing
 - [x] Windows installer configuration
+- [x] Windows test installer compilation
+- [x] MSIX test package compilation and integrity verification
 - [x] Development team integration
 
 ### In Progress and Planned
@@ -386,7 +388,7 @@ Public distribution remains pending third-party licensing clarification and addi
 - [ ] Expanded automated testing
 - [ ] Material property source verification
 - [ ] Independent clean-machine executable testing
-- [x] Microsoft security review and Smart App Control remediation
+- [x] Microsoft security review of audited executable
 - [ ] Code signing evaluation
 - [ ] Third-party distribution licensing review
 - [ ] Verified Windows installer distribution
@@ -406,13 +408,13 @@ Public distribution remains pending third-party licensing clarification and addi
 | Executable Packaging | Standalone build completed |
 | Portable ZIP | Integrity verified |
 | Local Runtime Testing | Passed |
-| Smart App Control | Incorrect blocking remediated; local launch verified with SAC enabled |
+| Smart App Control | Reviewed executable launched locally; unsigned test installer subsequently blocked |
 | Microsoft Final Determination | Not malware - Review completed |
 | Independent Clean-Machine Testing | Pending |
 | Third-Party Licensing Review | Pending |
 | Verified Public Distribution | Pending |
 | Microsoft Store Availability | Not yet published |
-| License | Proprietary |
+| License | Proprietary Freeware |
 
 The latest ThermoForge release candidate has passed backend regression testing, Windows GUI integration testing, standalone executable launch testing, and same-computer portable application launch testing.
 
@@ -430,6 +432,29 @@ Repository access is currently restricted to authorized collaborators.
 
 ---
 
+
+
+### Distribution Package Verification
+
+| Distribution format | Verification result |
+| :--- | :--- |
+| Windows x64 Setup.exe | Compilation passed; installation blocked by application control |
+| Windows x64 Portable ZIP | 1,421 files verified; zero hash mismatches |
+| Windows x64 MSIX | Version 1.0.4.0; 1,408 payload files verified; zero hash mismatches |
+
+All three packages remain internal test candidates.
+
+The installer and MSIX packages are unsigned.
+Independent installation validation remains pending.
+
+Third-party license collection and technical Qt library
+replacement testing have been performed. Final corresponding
+source, attribution, and distribution compliance remain
+under review.
+
+ThermoForge is not currently available through Microsoft Store.
+
+---
 
 ## Development Team
 
@@ -476,15 +501,33 @@ The software should not be used as the sole basis for safety-critical or industr
 
 ## License
 
-**Copyright © 2026 Arnab Pramanik. All Rights Reserved.**
+**Copyright (c) 2026 Arnab Pramanik. All Rights Reserved.**
 
-ThermoForge Engineering Analysis Studio is proprietary software.
+ThermoForge Engineering Analysis Studio is proprietary freeware.
 
-Unauthorized use, reproduction, modification, redistribution, or commercial exploitation is prohibited except as permitted by the applicable license, applicable law, or prior written permission from the copyright holder.
+Authorized distributions may be used without license fees
+for personal, educational, academic, research, professional,
+and commercial purposes.
 
-For complete licensing terms, refer to the [LICENSE](LICENSE) file.
+Ownership of the original application remains with the
+copyright holder.
 
-Third-party libraries, dependencies, and externally sourced materials remain subject to their respective licenses and terms.
+Unauthorized redistribution, resale, rebranding, and
+proprietary source code modification remain restricted,
+subject to applicable law and third-party licensing rights.
+
+Nothing in the proprietary license overrides applicable
+LGPL rights, including library modification, replacement,
+relinking, and reverse engineering for debugging such
+modifications.
+
+For complete terms, refer to the [LICENSE](LICENSE) file.
+
+Third-party components remain governed by their respective
+licenses.
+
+Public binary distribution remains pending final compliance
+review and independent installation validation.
 
 ---
 

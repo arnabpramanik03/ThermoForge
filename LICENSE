@@ -1,34 +1,72 @@
-THERMOFORGE ENGINEERING ANALYSIS STUDIO
+# THERMOFORGE ENGINEERING ANALYSIS STUDIO
 
-PROPRIETARY SOFTWARE LICENSE
+## PROPRIETARY FREEWARE SOFTWARE LICENSE
 
 Copyright (c) 2026 Arnab Pramanik.
 All Rights Reserved.
 
-1. Ownership
+**1. Ownership**
 
-ThermoForge Engineering Analysis Studio and its original source code, documentation, graphical interface, and associated resources are the intellectual property of Arnab Pramanik, except for third-party components and materials governed by their respective rights.
+ThermoForge Engineering Analysis Studio, including its original proprietary source code, documentation, graphical interface, branding, and associated original resources, is the intellectual property of Arnab Pramanik, except for third-party components and materials governed by their respective rights and licenses.
 
-2. Permission Requirements
+**2. Grant of License**
 
-No person or organization is granted permission under this license to use, execute, reproduce, modify, distribute, sublicense, sell, or commercially exploit this software, in whole or in part, without the prior written permission of the copyright holder.
+Subject to the terms of this license, users are granted a non-exclusive, worldwide, royalty-free license to download, install, execute, and use authorized distributions of ThermoForge for personal, educational, academic, research, professional, and commercial purposes.
 
-3. Public Repository
+This license does not transfer ownership of the software or its intellectual property.
 
-Public availability of this repository is intended for portfolio demonstration, professional evaluation, and informational purposes. It does not constitute an open-source license. Rights granted by applicable law and GitHub's Terms of Service remain unaffected.
+**3. Restrictions**
 
-4. Third-Party Components
+Except as expressly permitted by applicable law or applicable third-party licenses, users may not, without prior written permission from the copyright holder:
 
-Third-party libraries, dependencies, and externally sourced materials remain subject to their respective licenses and terms.
+- Reproduce or redistribute the proprietary application beyond the rights granted by this license.
+- Sell, sublicense, rebrand, or commercially redistribute the proprietary application.
+- Copy, modify, or incorporate the proprietary source code into another software product.
+- Remove or misrepresent copyright, ownership, or attribution notices.
+- Reverse engineer, decompile, or disassemble proprietary components, except where expressly permitted by applicable law or applicable third-party licensing terms.
 
-5. Disclaimer
+**4. Public Repository**
 
-This software is provided "AS IS", without warranty of any kind, express or implied. Engineering calculations and material properties must be independently verified. The copyright holder shall not be liable for damages arising from the use of this software to the extent permitted by applicable law.
+Public availability of the ThermoForge repository is intended for portfolio demonstration, professional evaluation, and informational purposes.
 
-6. Licensing Requests
+Such availability does not constitute an open-source license for the proprietary application source code. Rights granted by applicable law and GitHub's Terms of Service remain unaffected.
 
-All requests for permission, academic use, commercial use, modification, or redistribution must be directed to the copyright holder.
+**5. Third-Party Components and Licensing Rights**
+
+ThermoForge incorporates third-party software and materials governed by their respective licenses, including Qt, PySide6, and Shiboken6.
+
+Where components are distributed under the GNU Lesser General Public License version 3 (LGPLv3), recipients retain all rights granted by that license.
+
+Nothing in this proprietary license shall restrict or override applicable rights to:
+
+- Use, study, copy, modify, or redistribute LGPL-covered components under their applicable licenses.
+- Replace or relink LGPL-covered libraries with compatible modified versions.
+- Modify the combined work for the user's own use to the extent required by the applicable LGPL.
+- Reverse engineer the combined work for debugging modifications to LGPL-covered libraries.
+- Obtain corresponding source code and other materials as required by applicable third-party licenses.
+
+In the event of a conflict, the applicable third-party license shall prevail with respect to the rights and obligations governed by that license.
+
+Third-party license texts, notices, and applicable source information are provided separately with authorized distributions as required.
+
+**6. Engineering Disclaimer**
+
+ThermoForge is intended to assist with engineering calculations, numerical analysis, material property evaluation, visualization, and technical reporting.
+
+All calculations, simulation interpretations, material properties, and generated reports must be independently verified before being relied upon for engineering design, manufacturing, safety-critical operations, regulatory compliance, or professional decisions.
+
+**7. Disclaimer of Warranty and Limitation of Liability**
+
+The software is provided "AS IS", without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement.
+
+To the maximum extent permitted by applicable law, the copyright holder shall not be liable for damages, losses, or claims arising from the use of, or inability to use, the software.
+
+**8. Licensing Requests**
+
+Requests concerning proprietary source code access, modification, redistribution, resale, sublicensing, or other permissions not granted by this license must be directed to the copyright holder.
+
+Normal authorized application use does not require individual written permission.
 
 Copyright Holder: Arnab Pramanik
 
-ALL RIGHTS RESERVED.
+ALL RIGHTS RESERVED, EXCEPT AS EXPRESSLY GRANTED HEREIN OR UNDER APPLICABLE THIRD-PARTY LICENSES.
