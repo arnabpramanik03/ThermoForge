@@ -554,10 +554,6 @@ Keep Windows security protections enabled.
 
 **Founder & Lead Developer**
 
-Department of Mechanical Engineering  
-Ghani Khan Choudhury Institute of Engineering and Technology  
-GKCIET, India
-
 [![GitHub](https://img.shields.io/badge/GitHub-arnabpramanik03-181717?style=flat-square&logo=github)](https://github.com/arnabpramanik03)
 
 ### Alipsa Basu
@@ -565,21 +561,9 @@ GKCIET, India
 **Research & Development Contributor**  
 **Project Collaborator**
 
-Department of Mechanical Engineering  
-Ghani Khan Choudhury Institute of Engineering and Technology  
-GKCIET, India
-
 [![GitHub](https://img.shields.io/badge/GitHub-alipsabasu25-181717?style=flat-square&logo=github)](https://github.com/alipsabasu25)
 
-### Institutional Affiliation
-
-**Ghani Khan Choudhury Institute of Engineering and
-Technology (GKCIET), India.**
-
-ThermoForge represents an interdisciplinary engineering
-software development initiative combining mechanical
-engineering, scientific computation, numerical analysis,
-and technical documentation.
+---
 
 ---
 
